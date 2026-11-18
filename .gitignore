@@ -20,3 +20,6 @@ pnpm-debug.log*
 .DS_Store
 
 \n.astro
+
+# repoql files
+*.rqtj
