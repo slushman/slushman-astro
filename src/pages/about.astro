@@ -7,21 +7,32 @@ import { SiteMeta } from '../siteMeta';
 
 const permalink = `${SiteMeta.url}/about/`;
 ---
-<BaseLayout description="Chris Wilcoxson runs Slushman Digital, helping Wentzville-area businesses get more customers." permalink={permalink} title="About | Slushman Digital">
-  <section class="dark-section" id="content">
-    <div class="flex flex-col sm:flex-row gap-8 items-start">
-      <img alt="Caricature of Chris Wilcoxson" class="rounded-full w-40 h-40 object-cover flex-none" height="160" src="/cjw-caricature.webp" width="160" />
+<BaseLayout description="Chris Wilcoxson runs Slushman Digital, using marketing and your website to help Wentzville-area businesses get more customers." permalink={permalink} title="About | Slushman Digital">
+  <section class="dark-section mb-0 pb-8" id="content">
+    <div class="flex flex-col sm:flex-row gap-8 items-start sm:items-center">
+      <img alt="Chris Wilcoxson" class="rounded-2xl w-full max-w-64 sm:w-64 aspect-[4/5] object-cover flex-none" height="900" src="/chris-photo.webp" width="720" />
       <SectionHeading level="h1" eyebrow="About" title="Hi, I'm Chris. I help local businesses get more customers.">
-        <p class="text-xl max-w-prose mb-0">I'm a developer, a Wentzville local, and apparently "the AI guy." Slushman Digital is the agency I'd want to hire if I ran a small business.</p>
+        <p class="text-xl max-w-prose mb-0">I'm a marketing partner for Wentzville area businesses. I figure out what will bring in customers, build it around your website, and tell you straight whether it's working.</p>
       </SectionHeading>
     </div>
   </section>
 
-  <section class="light-section">
+  <section class="light-section pt-8">
     <div class="max-w-prose">
       <h2 class="mt-0">Why I started Slushman Digital</h2>
-      <p>I've been building websites for more than a decade. Along the way I noticed most small businesses don't need more marketing. They need marketing that works, and someone who will tell them plainly whether it's working.</p>
-      <Placeholder note="Your story in a few sentences: background, why you started the agency, and why local." />
+      <p>I've been building websites for businesses for more than a decade. Along the way, I've learned what attracts customers and how to translate that into results for business owners.</p>
+      <p>Most business owners I've worked with are great at what they do. They aren't marketers, and they shouldn't have to be. But every week someone pitches them something new: more posts, more ads, a new logo, a better "online presence." Rarely does anyone tell them what's actually bringing in customers.</p>
+      <p>That's why I started Slushman Digital. I wanted to be the person who figures out what will work for your business, does the work, and gives you a straight answer about the results. No jargon, no padding, no long contracts.</p>
+
+      <h2>Your website is the center of the plan</h2>
+      <p>Google, social media, and ads all send people to the same place: your website. If it doesn't turn visitors into calls, bookings, and customers, everything else is money wasted. I start there and build the rest of your marketing around it.</p>
+      <p>The plan has three steps:</p>
+      <ul class="check-list mb-6">
+        <li><strong>Get found.</strong> People searching for what you do see you first.</li>
+        <li><strong>Get chosen.</strong> Your website and reviews give them a reason to call you.</li>
+        <li><strong>Get them back.</strong> Every customer becomes a regular.</li>
+      </ul>
+      <p>I've learned how to do all three without piling more work on you. You run your business. I handle the rest. <a href="/services/">See how it works and what it costs.</a></p>
 
       <h2>How I work</h2>
       <ul class="check-list mb-6">
@@ -31,9 +42,6 @@ const permalink = `${SiteMeta.url}/about/`;
         <li><strong>You own everything.</strong> Your website, your accounts, your data.</li>
         <li><strong>Short commitments.</strong> I'd rather keep you because it's working than because of a contract.</li>
       </ul>
-
-      <h2>The "AI guy" part</h2>
-      <p>I use AI behind the scenes to do things that used to take a team: following up with leads, rebooking cancelled appointments, and turning one interview into a month of content. You don't need to learn any of it. You just get the customers.</p>
 
       <h2>Local, on purpose</h2>
       <p>I work with businesses in and around Wentzville, Missouri. I also run <a href="/work/ask-wentzville/">Ask Wentzville</a>, so I spend a lot of time thinking about how people here find local businesses.</p>

@@ -1,5 +1,5 @@
 ---
-import type { Offer, Stage } from '../data/offers';
+import { offerPath, type Offer, type Stage } from '../data/offers';
 
 interface Props {
   offer: Offer;
@@ -12,5 +12,5 @@ const { offer, stage } = Astro.props;
   <h3 class="mt-0 mb-2">{offer.name}</h3>
   <p class="mb-4 flex-1">{offer.tagline}</p>
   <p class="price mb-4">{offer.fromPrice}</p>
-  <a class="font-semibold" href={`/services/${stage.slug}/#${offer.id}`}>What's included</a>
+  <a class="font-semibold" href={offerPath(offer)}>See the details</a>
 </article>

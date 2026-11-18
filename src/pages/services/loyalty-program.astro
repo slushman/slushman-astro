@@ -1,0 +1,127 @@
+---
+import BaseLayout from 'layout:BaseLayout';
+import SectionHeading from 'component:SectionHeading';
+import CtaBand from 'component:CtaBand';
+import Faqs from 'component:Faqs';
+import { SiteMeta } from '../../siteMeta';
+import { allOffers } from '../../data/offers';
+
+const offer = allOffers.find((o) => o.id === 'loyalty-program')!;
+const permalink = `${SiteMeta.url}/services/loyalty-program/`;
+const steps = [
+  { title: 'They scan a code at your counter.', text: 'A short form asks for their name and phone number, with email and birthday optional. It takes about 20 seconds.' },
+  { title: 'They get a text right away.', text: 'It welcomes them and explains the deal, for example "Visit 10 gets you a free smoothie."' },
+  { title: 'Every visit, they scan again.', text: 'A quick text confirms the visit counted. Only one visit a day counts, so nobody racks up points by scanning twice.' },
+  { title: 'They get nudged along the way.', text: '"Halfway there." "Two more and it\'s yours." Short, friendly, and not every single time.' },
+  { title: 'They hit the goal and get the reward on the spot.', text: 'The text says to show it at the counter, and the card starts over.' },
+  { title: 'They get asked for a Google review.', text: 'A few minutes after the reward, while they\'re still happy, they get a polite text with a link.' },
+  { title: 'They get a birthday treat.', text: 'If they gave their birthday, they get something that week.' },
+  { title: 'If they stop coming, they hear from you.', text: 'After 30 days without a visit, they get a "we miss you" text with an offer. If that doesn\'t work, a better offer follows two weeks later. Then it stops, because nobody likes being chased.' },
+];
+const benefits = [
+  { title: 'More return visits.', text: 'Regulars come back a little more often because they can see the reward getting closer.' },
+  { title: 'Customers you\'d have lost, back.', text: 'Almost nobody follows up with customers who stopped coming. This does it automatically. The offer is sized to your average ticket: if a typical sale is $15, giving $2 off brings back $13 you weren\'t going to see.' },
+  { title: 'Google reviews without the awkward ask.', text: 'Customers are asked right after they get something free, which is about as happy as a customer gets.' },
+  { title: 'A list you own.', text: 'Every signup is a regular\'s name and number, with their permission to hear from you.' },
+  { title: 'You never have to log in.', text: 'Once a month you get a short report by text and email showing new members, visits, rewards, reviews, and how many customers came back after a "we miss you" text.' },
+];
+const you = [
+  'Pick the reward and how many visits it takes',
+  'Tell me your average sale so we can size the offers',
+  'Put the sign on your counter and the code on any flyers',
+  'Have staff say "scan this and it texts you your punch card"',
+  'Honor the reward when someone shows the text',
+];
+const me = [
+  'Set up the whole system and your texting number',
+  'Register your number with the phone carriers so texts get delivered',
+  'Design the counter sign and flyer',
+  'Write every text so it sounds like you, not a bank',
+  'Keep it running, adjust offers, and send your monthly report',
+];
+---
+<BaseLayout description="A punch card that lives in your customers' text messages, plus automatic follow-up that brings regulars back when they drift. From Slushman Digital." permalink={permalink} title="The Loyalty Program | Slushman Digital">
+  <section class="dark-section" id="content">
+    <p class="text-base mb-4"><a href="/services/">Services</a> / <a href="/services/get-them-back/">Get them back</a> / The Loyalty Program</p>
+    <SectionHeading level="h1" eyebrow="Step 3 of 3" title="The Loyalty Program: your punch card, upgraded">
+      <p class="text-xl max-w-prose mb-0">Your regulars are the best customers you have, and most businesses don't notice when one of them quietly stops coming in. The Loyalty Program gives them a reason to keep coming back and brings them back when they drift, without you lifting a finger.</p>
+    </SectionHeading>
+  </section>
+
+  <section class="light-section">
+    <div class="max-w-prose">
+      <p>Paper punch cards get lost in the laundry, left in the car, or forgotten in a different wallet. And when the customer who came in twice a week goes quiet, nobody notices for a month. By then they've found a new place.</p>
+
+      <h2>What it is</h2>
+      <p>It's a punch card that lives in your customers' text messages, plus automatic follow-up that gives them a reason to come back. There's no app to download, no card to lose, and no tablet to babysit.</p>
+      <p>You're not rewarding the purchase so much as the habit. Points are just how we keep score. The goal is that coming to your place becomes part of their week.</p>
+    </div>
+  </section>
+
+  <section class="light-section pt-0">
+    <div class="max-w-prose">
+      <h2 class="mt-0">How it works for your customers</h2>
+      <ol class="mb-6">
+        {steps.map((step) => <li><strong>{step.title}</strong> {step.text}</li>)}
+      </ol>
+      <p>Your customers will feel like you remembered them. You didn't have to, because the system did.</p>
+    </div>
+  </section>
+
+  <section class="light-section pt-0">
+    <div class="max-w-prose">
+      <h2 class="mt-0">What it does for you</h2>
+      <ul class="check-list">
+        {benefits.map((b) => <li><strong>{b.title}</strong> {b.text}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="light-section pt-0">
+    <h2 class="mt-0">What you do and what I do</h2>
+    <p class="max-w-prose">Your part takes one 30-minute call and a sign on the counter. I handle the rest.</p>
+    <div class="grid gap-4 md:grid-cols-2">
+      <div class="card">
+        <h3 class="mt-0">You</h3>
+        <ul class="check-list mb-0">{you.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div class="card">
+        <h3 class="mt-0">Me</h3>
+        <ul class="check-list mb-0">{me.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="light-section pt-0">
+    <h2 class="mt-0">Price and good to know</h2>
+    <div class="card mb-8">
+      <p class="price mb-2">{offer.fromPrice}</p>
+      <p class="mb-0">{offer.priceDetail}</p>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-2 mb-8">
+      <div>
+        <h3 class="mt-0">A good fit if</h3>
+        <ul class="check-list mb-0">{offer.goodFit.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div>
+        <h3 class="mt-0">Probably not if</h3>
+        <ul class="check-list x-list mb-0">{offer.notFit.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </div>
+
+    <div class="max-w-prose">
+      <p><strong>Texting costs.</strong> Plan on about $30 to $40 a month in texting fees. That's billed separately from my fee and depends on how many texts go out. I keep the texts short to keep the cost down.</p>
+      <p><strong>Permission and the rules.</strong> Customers sign themselves up and can reply STOP anytime. Your texting number gets registered with the carriers before launch, which takes a week or two. I can only text an existing customer list if those customers already agreed to get texts from you. If they didn't, we grow the list from your counter and social media instead.</p>
+      <p><strong>Minimum commitment:</strong> {offer.minimum}</p>
+    </div>
+  </section>
+
+  <section class="light-section pt-0">
+    <h2 class="mt-0">Questions owners ask</h2>
+    <Faqs faqs={offer.faqs} />
+    <p class="mt-8"><a class="btn btn-primary" href={`mailto:${SiteMeta.email}?subject=${encodeURIComponent(offer.name)}`}>Ask about {offer.name}</a></p>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

@@ -26,13 +26,18 @@ export interface Offer {
   fromPrice: string;
   /** Longer price explanation shown on the offer section. */
   priceDetail: string;
-  includes: string[];
+  /** Bullets for "What you get". Omit when the offer has its own detail page. */
+  includes?: string[];
   tiers?: Tier[];
   minimum: string;
   goodFit: string[];
   notFit: string[];
   faqs: Faq[];
   badge?: string;
+  /** Short teaser shown on the stage page and the services overview. */
+  summary: string;
+  /** True when the offer has a hand-built page instead of the shared offer template. */
+  customPage?: boolean;
 }
 
 export interface Stage {
@@ -57,6 +62,8 @@ export const stages: Stage[] = [
     offers: [
       {
         id: 'get-found-and-get-reviews',
+        summary:
+          'I tune up your Google Business Profile, keep it fresh every week, and ask every happy customer for a review. People nearby see you first, and a call you miss still turns into a conversation.',
         name: 'Get Found and Get Reviews',
         badge: 'Start here',
         tagline: 'Show up on Google Maps and give people a reason to pick you.',
@@ -99,6 +106,8 @@ export const stages: Stage[] = [
       },
       {
         id: 'grow-organic-leads',
+        summary:
+          'You talk about what you know once a month. I turn it into blog posts, social posts, and video, so people already trust you before they call.',
         name: 'Grow Organic Leads',
         tagline: 'Become the business people already know before they need you.',
         fromPrice: 'From $2,299/mo',
@@ -158,6 +167,8 @@ export const stages: Stage[] = [
       },
       {
         id: 'get-leads-now-with-ads',
+        summary:
+          'I run your Google, Local Services, or Meta ads and track every lead, so you get customers now while the slower work grows.',
         name: 'Get Leads Now with Ads',
         tagline: 'Turn on the faucet while the slower stuff grows.',
         fromPrice: '$999/mo',
@@ -205,6 +216,8 @@ export const stages: Stage[] = [
     offers: [
       {
         id: 'website',
+        summary:
+          'A custom site built to turn visitors into calls, bookings, and sales, with every lead followed up automatically. You own it.',
         name: 'A Website That Brings In Customers',
         tagline: 'Built to turn visitors into calls, bookings, and sales.',
         fromPrice: '$3,999',
@@ -245,6 +258,8 @@ export const stages: Stage[] = [
       },
       {
         id: 'website-care',
+        summary:
+          'Hosting, updates, and backups handled by a real person, so your site keeps working and small changes get done.',
         name: 'Website Care',
         tagline: 'Hosting, updates, and backups, so your site keeps working.',
         fromPrice: '$199/mo',
@@ -276,47 +291,74 @@ export const stages: Stage[] = [
     step: 3,
     name: 'Get them back',
     short: 'Customers return and bring friends.',
-    promise: 'Fill your calendar with people who already like you.',
+    promise: 'Keep the customers you already have coming back.',
     problem:
       'Getting a new customer costs a lot more than keeping one. Yet most businesses do nothing after the first visit, and those customers quietly drift away.',
     offers: [
       {
-        id: 'keep-them-coming-back',
-        name: 'Keep Them Coming Back',
-        tagline: 'Fewer no-shows, fuller calendars, more repeat customers.',
-        fromPrice: 'Pricing coming soon',
-        priceDetail: 'Pricing coming soon. Email me and I will give you a quote.',
-        includes: [
-          'Everything in Get Found and Get Reviews',
-          'Appointment reminders and confirmations by text and email',
-          'Automatic rebooking when someone cancels',
-          'Filling empty slots by inviting past customers back',
-          'An optional loyalty program to reward regulars',
-        ],
-        minimum: '3 months.',
+        id: 'loyalty-program',
+        name: 'The Loyalty Program',
+        customPage: true,
+        summary:
+          'Your regulars are your best customers, and most businesses never notice when one quietly stops coming in. This gives them a reason to keep coming back, and reaches out when they drift, without you lifting a finger.',
+        tagline: 'A punch card that lives in your customers’ text messages, and brings them back when they drift.',
+        fromPrice: '$497/mo',
+        priceDetail:
+          '$497/mo, plus texting fees. Plan on about $30 to $40 a month for texts, billed separately from my fee. The exact amount depends on how many texts go out.',
+        minimum: 'To be confirmed along with pricing.',
         goodFit: [
-          'You run on appointments: salons, dentists, chiropractors, auto shops, groomers',
-          'No-shows cost you money every week',
+          'Customers visit you often: coffee shops, smoothie bars, salons and barbers, car washes, bakeries, lunch spots',
+          'You want your regulars to come back a little more often',
+          'You would like to win back customers who quietly stopped coming in',
         ],
-        notFit: ['You do not book appointments or see repeat customers'],
+        notFit: [
+          'Customers buy from you once a year or less',
+          'You want to text an old customer list that never agreed to hear from you. Texting them without consent can bring real fines',
+        ],
         faqs: [
           {
-            q: 'Will this annoy my customers?',
-            a: 'No. Reminders and rebooking messages are short, friendly, and only go to people who agreed to hear from you.',
+            q: 'What do I have to do?',
+            a: 'One 30-minute call, then put a sign on your counter. You pick the reward and tell me your average sale. I do the rest: setup, texting number, carrier registration, the sign, every text, and the monthly report.',
           },
           {
-            q: 'Do I need special software?',
-            a: 'No. I set everything up and connect it to how you already book appointments where possible.',
+            q: 'Do my customers need an app?',
+            a: 'No. Just their phone’s camera and text messages.',
+          },
+          {
+            q: 'Does it connect to my register?',
+            a: 'It does not need to. It runs on its own.',
+          },
+          {
+            q: 'What if someone scans from home to get free points?',
+            a: 'They would get one a day at most. For most businesses that is not worth worrying about, but I can add a code that only works at the counter if you want.',
+          },
+          {
+            q: 'What about customers who do not want texts?',
+            a: 'They can still join and get everything by email. Customers sign themselves up and can reply STOP anytime.',
+          },
+          {
+            q: 'Can you text my existing customer list?',
+            a: 'Only if those customers already agreed to get texts from you. If they did not, we grow the list from your counter and social media instead.',
+          },
+          {
+            q: 'Can I change the reward later?',
+            a: 'Yes. Text me and I will change it. You do not have to touch anything.',
+          },
+          {
+            q: 'How long until it is live?',
+            a: 'About two weeks, mostly waiting on the carrier registration.',
           },
         ],
       },
       {
         id: 'win-back-old-leads',
+        summary:
+          'A friendly, personal campaign that reaches back out to people who asked about your services and never booked. You pay 20% of the jobs it books.',
         name: 'Win Back Old Leads',
         badge: 'Quick win',
         tagline: 'Turn the leads you already paid for into booked jobs.',
-        fromPrice: 'Pricing coming soon',
-        priceDetail: 'A one-time campaign. Pricing coming soon. Email me and I will give you a quote.',
+        fromPrice: '20% of jobs booked',
+        priceDetail: 'A one-time campaign. I take 20% of the value of any jobs it books.',
         includes: [
           'A review of your old leads and past customers',
           'A friendly, personal re-engagement campaign by text and email',
@@ -342,6 +384,9 @@ export const stages: Stage[] = [
   },
 ];
 
+/** Every offer has its own page at /services/{id}/. */
+export const offerPath = (offer: { id: string }) => `/services/${offer.id}/`;
+
 export const allOffers = stages.flatMap((stage) =>
   stage.offers.map((offer) => ({ ...offer, stage })),
 );
@@ -349,5 +394,5 @@ export const allOffers = stages.flatMap((stage) =>
 /** The site's single call to action, used in the header, hero, and closing band. */
 export const primaryCta = {
   label: 'Get more customers',
-  href: '/services/get-found/#get-found-and-get-reviews',
+  href: '/services/get-found-and-get-reviews/',
 };
