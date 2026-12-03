@@ -3,27 +3,72 @@ import Head from 'component:Head';
 import Header from 'component:Header';
 import SocialMenu from 'component:SocialMenu';
 import { SiteMeta } from '../siteMeta';
+import { serviceAreas } from '../data/locations';
+import { entryOfferUrl, stages } from '../data/offers';
 
-const { description, noindex, permalink, showSkip = true, title } = Astro.props;
+const { description, noindex, permalink, schema, showSkip = true, title } = Astro.props;
 
 const thisYear = new Date().getFullYear();
 ---
 
 <html class="bg-offwhite dark:bg-darkblue" lang="en">
-<Head {title} description={description} noindex={noindex} permalink={permalink} />
+<Head {title} description={description} noindex={noindex} permalink={permalink} schema={schema} />
 
 <body class="text-darkblue dark:text-offwhite text-[20px] font-sans">
-  <main>
-    <header class="grid justify-center w-full py-4 content-width mb-0">
-      {showSkip && (<a class="absolute bg-darkblue border-current -left-full m-2 outline-current p-2 ring-current text-center top-0 active:left-0 active:ring-current focus:left-0 focus:ring-current" href="#content">Skip to main content</a>)}
+    <header class="w-full py-4 content-width mb-0 bg-darkblue">
+      {showSkip && (<a class="absolute bg-darkblue border-current -left-full m-2 outline-current p-2 ring-current text-center top-0 active:left-0 active:ring-current focus:left-0 focus:ring-current" href="#main">Skip to main content</a>)}
       <Header />
     </header>
-    <slot />
-    <footer class="grid w-full py-4 content-width dark:bg-medgray mb-0">
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <!-- Rolling hills above the footer, on every page. The bright blue line follows the front hill. -->
+    <svg aria-hidden="true" class="block w-full h-24 md:h-40" focusable="false" preserveAspectRatio="none" viewBox="0 0 1440 200">
+      <path d="M0,110 C240,50 480,140 720,90 C960,40 1200,120 1440,70 L1440,200 L0,200 Z" fill="#41b7fb" opacity="0.3" />
+      <path d="M0,145 C300,95 520,165 800,125 C1060,90 1250,155 1440,120 L1440,200 L0,200 Z" fill="#90C8E8" opacity="0.6" />
+      <path d="M0,180 C320,140 640,190 960,165 C1180,148 1330,175 1440,160 L1440,200 L0,200 Z" fill="#011a29" />
+      <path d="M0,180 C320,140 640,190 960,165 C1180,148 1330,175 1440,160" fill="none" stroke="#41b7fb" stroke-width="5" vector-effect="non-scaling-stroke" />
+    </svg>
+    <footer class="grid gap-6 w-full pt-6 pb-10 content-width mb-0 bg-[#011a29] text-offwhite text-base">
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+          <p class="font-semibold mb-2">Slushman Digital</p>
+          <p class="mb-2">More customers for Wentzville-area businesses.</p>
+          <a class="text-lightblue" href={`mailto:${ SiteMeta.email }`}>{SiteMeta.email}</a>
+        </div>
+        <nav aria-label="Company">
+          <p class="font-semibold mb-2">More</p>
+          <ul class="list-reset grid gap-1">
+            <li><a class="text-lightblue" href="/work/">Work</a></li>
+            <li><a class="text-lightblue" href="/about/">About</a></li>
+            <li><a class="text-lightblue" href="/posts/">Blog</a></li>
+            <li><a class="text-lightblue" href="/lab/">Lab</a></li>
+            <li><a class="text-lightblue" href="/contact/">Contact</a></li>
+            <li><a class="text-lightblue" href="/accessibility/">Accessibility</a></li>
+          </ul>
+        </nav>
+      </div>
+      <nav aria-label="Services" class="border-t border-medblue pt-6">
+        <p class="font-semibold mb-6">Services</p>
+        <div class="grid gap-8 sm:grid-cols-3">
+          {stages.map((stage) => (
+            <div class="border-t-2 border-brightblue pt-3">
+              <p class="mb-1 text-sm font-semibold uppercase tracking-widest text-brightblue">Step {stage.step}</p>
+              <p class="mb-3 text-xl font-semibold"><a class="text-offwhite no-underline hover:underline" href={`/services/${stage.slug}/`}>{stage.name} <span aria-hidden="true">&rarr;</span></a></p>
+              <p class="mb-1">{stage.short}</p>
+              {stage.entryOffer && (
+                <p class="mb-0"><a class="text-lightblue" href={entryOfferUrl}>{stage.entryOffer.name}</a></p>
+              )}
+            </div>
+          ))}
+        </div>
+      </nav>
+      <p class="border-t border-medblue pt-6 mb-0 text-center">
+        <span class="font-semibold">Serving</span> {serviceAreas.map((area) => area.name).join(' · ')}
+      </p>
       <SocialMenu />
       <div class="text-center" data-test="copyright">{`© ${ thisYear } ${ SiteMeta.title }`}</div>
     </footer>
-  </main>
 </body>
 
 </html>

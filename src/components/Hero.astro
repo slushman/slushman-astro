@@ -14,7 +14,7 @@ const { account, contentType, photographer, slug, title } = Astro.props;
   </div>
   {photographer && account && (
     <a
-      class="flex rounded bottom-2 text-xs leading-5 text-darkblue font-bold py-[4px] px-[6px] absolute right-2 decoration-transparent z-10 bg-offwhite dark:bg-lightblue"
+      class="flex items-center min-h-[44px] rounded bottom-2 text-xs leading-5 text-darkblue font-bold py-[4px] px-[6px] absolute right-2 decoration-transparent z-10 bg-offwhite dark:bg-lightblue"
       href={`https://unsplash.com/@${account}?utm_medium=referral&utm_campaign=photographer-credit&utm_content=creditBadge`}
       target="_blank"
       rel="noopener noreferrer"

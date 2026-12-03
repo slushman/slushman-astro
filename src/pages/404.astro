@@ -16,7 +16,7 @@ const blogEntries = await getCollection('blog', ({ data }) => data.draft !== tru
 const posts = getSortedPosts(blogEntries, 6);
 const permalink = `${SiteMeta.url}${pathname}/`;
 ---
-<BaseLayout description={SiteMeta.description} title={title} permalink={permalink} showSkip={false}>
+<BaseLayout description={SiteMeta.description} title={title} permalink={permalink}>
   <Hero
     account="benjaminjohnelliott"
     contentType="post"

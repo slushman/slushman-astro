@@ -1,0 +1,104 @@
+---
+import BaseLayout from 'layout:BaseLayout';
+import SectionHeading from 'component:SectionHeading';
+import Faqs from 'component:Faqs';
+import OfferRow from 'component:OfferRow';
+import WaveEdge from 'component:WaveEdge';
+import { SiteMeta } from '../../../siteMeta';
+import { primaryCta, stages, type Stage } from '../../../data/offers';
+import { faqSchema, pageSchema } from '../../../data/schema';
+
+export function getStaticPaths() {
+  return stages.map((stage) => ({ params: { stage: stage.slug }, props: { stage } }));
+}
+
+interface Props {
+  stage: Stage;
+}
+const { stage } = Astro.props;
+const permalink = `${SiteMeta.url}/services/${stage.slug}/`;
+const cta = primaryCta;
+const nextStage = stages.find((s) => s.step === stage.step + 1);
+const description = `${stage.name}: ${stage.promise}`;
+const schema = [
+  ...pageSchema({
+    url: permalink,
+    name: `${stage.name} | Slushman Digital`,
+    description,
+    type: 'CollectionPage',
+    crumbs: [
+      { name: 'Home', url: `${SiteMeta.url}/` },
+      { name: stage.name, url: permalink },
+    ],
+  }),
+  ...(stage.faqs ? [faqSchema(stage.faqs, permalink)] : []),
+];
+---
+<BaseLayout description={description} permalink={permalink} schema={schema} title={`${stage.name} | Slushman Digital`}>
+  <section class:list={['dark-section relative overflow-hidden mb-0', stage.story && 'pb-28']} id="content">
+    <p class="text-base mb-4"><a href="/">Home</a> / {stage.name}</p>
+    <SectionHeading level="h1" eyebrow={`Step ${stage.step} of 3`} title={stage.promise}>
+      <p class="text-xl max-w-prose mb-0">{stage.problem}</p>
+    </SectionHeading>
+    {stage.story && (
+      <svg aria-hidden="true" class="absolute bottom-0 left-0 block w-full h-8 md:h-14 fill-lightblue dark:fill-medblue" focusable="false" preserveAspectRatio="none" viewBox="0 0 1440 100">
+        <path d="M0,60 C360,100 720,20 1080,55 C1260,72 1380,60 1440,50 L1440,100 L0,100 Z" />
+      </svg>
+    )}
+  </section>
+
+  {stage.story && (
+    <section class="blue-section relative overflow-hidden mb-0 pt-12 pb-28">
+      <SectionHeading title={stage.story.heading} />
+      <p class="max-w-prose">{stage.story.empathy}</p>
+      <p class="max-w-prose mb-8">{stage.story.solution}</p>
+      <ul class="list-reset grid gap-4 md:grid-cols-3 mb-8">
+        {stage.story.benefits.map((benefit) => (
+          <li class="card border-2 border-medblue dark:border-brightblue">
+            <h3 class="mt-0 mb-2">{benefit.title}</h3>
+            <p class="mb-0">{benefit.text}</p>
+          </li>
+        ))}
+      </ul>
+      <a class="btn btn-primary" href={cta.href}>{cta.label}</a>
+      <WaveEdge />
+    </section>
+  )}
+
+  {stage.entryOffer && (
+    <section class="light-section">
+      <SectionHeading title="Where I usually start" />
+      <OfferRow offer={stage.entryOffer} />
+    </section>
+  )}
+
+  <section class:list={['light-section', stage.entryOffer && 'pt-0']}>
+    <SectionHeading title="What I might recommend">
+      <p class="max-w-prose mb-0">Once I understand your business, these are the things I may suggest for this step. I won't pitch you on all of them. I'll tell you which one matters most.</p>
+    </SectionHeading>
+    <ul class="list-reset grid gap-4 mb-8">
+      {stage.recommended.map((item) => (
+        <li class="card">
+          <h3 class="mt-0 mb-2">{item.name}</h3>
+          <p class="mb-0 max-w-prose">{item.description}</p>
+        </li>
+      ))}
+    </ul>
+    <a class="btn btn-primary" href={cta.href}>{cta.label}</a>
+  </section>
+
+  {stage.faqs && (
+    <section class="light-section pt-0">
+      <SectionHeading title="Common questions" />
+      <Faqs faqs={stage.faqs} />
+    </section>
+  )}
+
+  {nextStage && (
+    <section class="light-section pt-0">
+      <p class="eyebrow">Next step</p>
+      <h2 class="mt-0"><a class="text-current" href={`/services/${nextStage.slug}/`}>Step {nextStage.step}: {nextStage.name}</a></h2>
+      <p class="mb-0">{nextStage.short}</p>
+    </section>
+  )}
+</BaseLayout>

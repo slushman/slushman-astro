@@ -11,8 +11,9 @@ const posts = await getCollection('blog', ({ data }) => data.draft !== true);
 const sortedPosts = getSortedPosts(posts);
 const permalink = `${SiteMeta.url}${pathname}/`;
 ---
-<BaseLayout description={SiteMeta.description} permalink={permalink} showSkip={false} title={SiteMeta.title}>
-	<div class="grid sm:gap-2 sm:p-2 sm:grid-cols-post-list">
+<BaseLayout description={SiteMeta.description} permalink={permalink} title={SiteMeta.title}>
+	<h1 class="sr-only">Blog</h1>
+  <div class="grid sm:gap-2 sm:p-2 sm:grid-cols-post-list">
     {sortedPosts.map(({ data, slug }) => (
       <PostExcerpt date={data.pubDate} description={data.description} slug={slug} title={data.title} />
     ))}
