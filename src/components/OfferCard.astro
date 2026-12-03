@@ -1,16 +1,18 @@
 ---
-import { offerPath, type Offer, type Stage } from '../data/offers';
+import type { Offer, Stage } from '../data/offers';
 
 interface Props {
   offer: Offer;
   stage: Stage;
+  /** Prices live on the service pages. Pass false to hide them, as on the home page. */
+  showPrice?: boolean;
 }
-const { offer, stage } = Astro.props;
+const { offer, stage, showPrice = true } = Astro.props;
 ---
 <article class="card flex flex-col">
   {offer.badge && <p class="badge">{offer.badge}</p>}
   <h3 class="mt-0 mb-2">{offer.name}</h3>
   <p class="mb-4 flex-1">{offer.tagline}</p>
-  <p class="price mb-4">{offer.fromPrice}</p>
-  <a class="font-semibold" href={offerPath(offer)}>See the details</a>
+  {showPrice && <p class="price mb-4">{offer.fromPrice}</p>}
+  <a class="font-semibold" href={`/services/${stage.slug}/${offer.slug}/`}>{showPrice ? "What's included" : "What's included and pricing"}</a>
 </article>

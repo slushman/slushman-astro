@@ -1,0 +1,120 @@
+---
+import BaseLayout from 'layout:BaseLayout';
+import SectionHeading from 'component:SectionHeading';
+import Faqs from 'component:Faqs';
+import WaveEdge from 'component:WaveEdge';
+import { SiteMeta } from '../../../siteMeta';
+import { entryCta, stages, type Offer, type Stage } from '../../../data/offers';
+import { faqSchema, pageSchema, serviceSchema } from '../../../data/schema';
+
+// Only the entry offer has its own page.
+export function getStaticPaths() {
+  return stages
+    .filter((stage) => stage.entryOffer)
+    .map((stage) => ({
+      params: { stage: stage.slug, offer: stage.entryOffer!.slug },
+      props: { stage, offer: stage.entryOffer! },
+    }));
+}
+
+interface Props {
+  stage: Stage;
+  offer: Offer;
+}
+const { stage, offer } = Astro.props;
+const permalink = `${SiteMeta.url}/services/${stage.slug}/${offer.slug}/`;
+const description = `${offer.name} in Wentzville and nearby towns. ${offer.tagline} Pricing: ${offer.fromPrice} plus ${offer.upfrontPrice} upfront, or ${offer.annualPrice} for the year.`;
+const schema = [
+  ...pageSchema({
+    url: permalink,
+    name: `${offer.name} | Slushman Digital`,
+    description,
+    crumbs: [
+      { name: 'Home', url: `${SiteMeta.url}/` },
+      { name: stage.name, url: `${SiteMeta.url}/services/${stage.slug}/` },
+      { name: offer.name, url: permalink },
+    ],
+  }),
+  serviceSchema(offer, stage),
+  faqSchema(offer.faqs, permalink),
+];
+---
+<BaseLayout description={description} permalink={permalink} schema={schema} title={`${offer.name} | Slushman Digital`}>
+  <!-- 1. The story: what this is and why it matters -->
+  <section class="dark-section relative overflow-hidden mb-0 pb-28" id="content">
+    <p class="text-base mb-4">
+      <a href="/">Home</a> / <a href={`/services/${stage.slug}/`}>{stage.name}</a> / {offer.name}
+    </p>
+    {offer.badge && <p class="badge">{offer.badge}</p>}
+    <SectionHeading level="h1" title={offer.name}>
+      <p class="text-xl max-w-prose mb-0">{offer.tagline}</p>
+    </SectionHeading>
+    <p class="max-w-prose mb-8">{offer.overview}</p>
+    <a class="btn btn-primary px-8 py-4 text-xl" href={entryCta.href}>{entryCta.label}</a>
+    <svg aria-hidden="true" class="absolute bottom-0 left-0 block w-full h-8 md:h-14 fill-lightblue dark:fill-medblue" focusable="false" preserveAspectRatio="none" viewBox="0 0 1440 100">
+      <path d="M0,60 C360,100 720,20 1080,55 C1260,72 1380,60 1440,50 L1440,100 L0,100 Z" />
+    </svg>
+  </section>
+
+  <!-- 2. The offer: prices and what you get -->
+  <section class="blue-section relative overflow-hidden mb-0 pt-12 pb-28">
+    <div class="grid gap-4 md:grid-cols-2 mb-4">
+      <div class="card border-2 border-medblue dark:border-brightblue">
+        <p class="eyebrow">Ongoing</p>
+        <p class="price mb-2 text-3xl">{offer.fromPrice}</p>
+        <p class="mb-0">Review requests, replies, weekly posting reminders, and your monthly report.</p>
+      </div>
+      <div class="card border-2 border-medblue dark:border-brightblue">
+        <p class="eyebrow">Upfront, one time</p>
+        <p class="price mb-2 text-3xl">{offer.upfrontPrice}</p>
+        <p class="mb-0">A full tune-up of your profile, plus review requests to your past customers right away.</p>
+      </div>
+    </div>
+    <div class="rounded-lg border-2 border-dashed border-medblue/60 bg-offwhite p-6 mb-8 dark:border-lightblue/50 dark:bg-darkblue">
+      <p class="eyebrow">Or pay for the year instead</p>
+      <p class="price mb-2 text-3xl">{offer.annualPrice}</p>
+      <p class="mb-0">Pay once for 12 months and get two months free, with no upfront fee.</p>
+    </div>
+    <p class="max-w-prose mb-8">{offer.priceDetail}</p>
+
+    <div class="mb-8">
+      <h2 class="mt-0">What you get</h2>
+      <ul class="check-list">
+        {offer.includes.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2 mb-8">
+      <div class="rounded-lg border-2 border-medblue bg-white p-6 dark:border-brightblue dark:bg-darkblue">
+        <h2 class="mt-0 text-2xl">A good fit if</h2>
+        <ul class="check-list mb-0">
+          {offer.goodFit.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="rounded-lg border-2 border-dashed border-medblue/60 bg-offwhite p-6 dark:border-lightblue/50 dark:bg-darkblue">
+        <h2 class="mt-0 text-2xl">Probably not if</h2>
+        <ul class="check-list x-list mb-0">
+          {offer.notFit.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <p class="mb-0"><strong>Recommended commitment:</strong> {offer.minimum}</p>
+    <WaveEdge />
+  </section>
+
+  <!-- 3. Questions and where to go next -->
+  <section class="light-section pt-6">
+    <SectionHeading title="Questions" />
+    <Faqs faqs={offer.faqs} />
+
+    <p class="mt-10 mb-0">
+      <a class="btn btn-primary px-8 py-5 text-xl" href={entryCta.href}>{entryCta.label} <span aria-hidden="true">&rarr;</span></a>
+    </p>
+
+    <div class="mt-12">
+      <p class="eyebrow">What comes next</p>
+      <p class="mb-0 max-w-prose">Once your profile is working, I can tell you which step to fix next: <a class="font-semibold" href="/services/get-chosen/">making it easy to choose you</a> (for example, a text back when you miss a call), or <a class="font-semibold" href="/services/get-them-back/">keeping customers coming back</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

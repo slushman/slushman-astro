@@ -1,0 +1,19 @@
+---
+import { entryOfferUrl, type Offer } from '../data/offers';
+
+interface Props {
+  offer: Offer;
+}
+const { offer } = Astro.props;
+---
+<article class="card flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
+  <div class="max-w-prose">
+    {offer.badge && <p class="badge">{offer.badge}</p>}
+    <h3 class="mt-0 mb-2"><a class="text-current" href={entryOfferUrl}>{offer.name}</a></h3>
+    <p class="mb-0">{offer.teaser}</p>
+  </div>
+  <div class="flex flex-none flex-col gap-2 md:items-end md:text-right">
+    <p class="price mb-0">{offer.fromPrice} + {offer.upfrontPrice} upfront</p>
+    <a class="font-semibold" href={entryOfferUrl}>What's included <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</article>

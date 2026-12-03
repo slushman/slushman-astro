@@ -1,52 +1,53 @@
 ---
 import BaseLayout from 'layout:BaseLayout';
 import SectionHeading from 'component:SectionHeading';
-import CtaBand from 'component:CtaBand';
-import Placeholder from 'component:Placeholder';
 import { SiteMeta } from '../siteMeta';
+import { primaryCta } from '../data/offers';
+import { pageSchema } from '../data/schema';
 
 const permalink = `${SiteMeta.url}/about/`;
+const description = 'Chris Wilcoxson runs Slushman Digital, using marketing and your website to help Wentzville-area businesses get more customers.';
+const schema = pageSchema({
+  url: permalink,
+  name: 'About | Slushman Digital',
+  description,
+  type: 'AboutPage',
+  crumbs: [
+    { name: 'Home', url: `${SiteMeta.url}/` },
+    { name: 'About', url: permalink },
+  ],
+});
 ---
-<BaseLayout description="Chris Wilcoxson runs Slushman Digital, using marketing and your website to help Wentzville-area businesses get more customers." permalink={permalink} title="About | Slushman Digital">
+<BaseLayout description={description} permalink={permalink} schema={schema} title="About | Slushman Digital">
   <section class="dark-section mb-0 pb-8" id="content">
     <div class="flex flex-col sm:flex-row gap-8 items-start sm:items-center">
       <img alt="Chris Wilcoxson" class="rounded-2xl w-full max-w-64 sm:w-64 aspect-[4/5] object-cover flex-none" height="900" src="/chris-photo.webp" width="720" />
-      <SectionHeading level="h1" eyebrow="About" title="Hi, I'm Chris. I help local businesses get more customers.">
-        <p class="text-xl max-w-prose mb-0">I'm a marketing partner for Wentzville area businesses. I figure out what will bring in customers, build it around your website, and tell you straight whether it's working.</p>
+      <SectionHeading level="h1" eyebrow="About" title="I have a habit of figuring things out.">
+        <p class="text-xl max-w-prose mb-0">Over the years, that's meant building websites, learning marketing, developing software, and occasionally translating nerdy stuff into normal human language. I enjoy figuring out what makes things work, solving problems, and making complicated things simpler. Today, I put that experience to work helping local businesses grow.</p>
       </SectionHeading>
     </div>
   </section>
 
   <section class="light-section pt-8">
     <div class="max-w-prose">
-      <h2 class="mt-0">Why I started Slushman Digital</h2>
-      <p>I've been building websites for businesses for more than a decade. Along the way, I've learned what attracts customers and how to translate that into results for business owners.</p>
-      <p>Most business owners I've worked with are great at what they do. They aren't marketers, and they shouldn't have to be. But every week someone pitches them something new: more posts, more ads, a new logo, a better "online presence." Rarely does anyone tell them what's actually bringing in customers.</p>
-      <p>That's why I started Slushman Digital. I wanted to be the person who figures out what will work for your business, does the work, and gives you a straight answer about the results. No jargon, no padding, no long contracts.</p>
+      <h2 class="mt-0">I think local businesses deserve better.</h2>
+      <p>Wentzville is a great place to raise a family. There's no shortage of good businesses around here, and plenty of people who are really good at what they do. But being good at your work doesn't automatically mean people find you, understand what makes you different, or think of you when they need you.</p>
+      <p>That's where I think I can help. I want to help good local businesses get the most out of what they've built, without asking them to become marketing experts in the process.</p>
 
-      <h2>Your website is the center of the plan</h2>
-      <p>Google, social media, and ads all send people to the same place: your website. If it doesn't turn visitors into calls, bookings, and customers, everything else is money wasted. I start there and build the rest of your marketing around it.</p>
-      <p>The plan has three steps:</p>
-      <ul class="check-list mb-6">
-        <li><strong>Get found.</strong> People searching for what you do see you first.</li>
-        <li><strong>Get chosen.</strong> Your website and reviews give them a reason to call you.</li>
-        <li><strong>Get them back.</strong> Every customer becomes a regular.</li>
-      </ul>
-      <p>I've learned how to do all three without piling more work on you. You run your business. I handle the rest. <a href="/services/">See how it works and what it costs.</a></p>
+      <h2>No marketing mumbo-jumbo.</h2>
+      <p>Every business is different, so I don't believe in a one-size-fits-all approach. Before recommending anything, I want to understand your business, what you're trying to accomplish, and what's getting in the way.</p>
+      <p>Then I'll help you figure out what makes sense, explain why, and handle the work. You won't need to learn a new marketing vocabulary just to understand what we're doing. I'm happy to nerd out over the details. That's my job, not yours.</p>
 
-      <h2>How I work</h2>
-      <ul class="check-list mb-6">
-        <li><strong>It's just me.</strong> You talk to the person doing the work, every time.</li>
-        <li><strong>Prices are on the website.</strong> No "let's hop on a call" to find out what something costs.</li>
-        <li><strong>Results, not activity.</strong> I report on calls, leads, and customers, not impressions.</li>
-        <li><strong>You own everything.</strong> Your website, your accounts, your data.</li>
-        <li><strong>Short commitments.</strong> I'd rather keep you because it's working than because of a contract.</li>
-      </ul>
+      <h2>A few things about me, while we're here.</h2>
+      <p>I've been playing guitar for about 35 years, and I'm still not tired of it. I also write fiction and love a good story, whether it's in a book or on a screen. When I'm not working, I'm usually spending time with my wife and our three kids.</p>
+      <p>And yes, I'm a lifelong Atlanta Braves fan despite living near St. Louis. I root for the Cardinals, too. Just not when they're playing Atlanta. I'm not that local.</p>
 
-      <h2>Local, on purpose</h2>
-      <p>I work with businesses in and around Wentzville, Missouri. I also run <a href="/work/ask-wentzville/">Ask Wentzville</a>, so I spend a lot of time thinking about how people here find local businesses.</p>
+      <h2>Local, on purpose.</h2>
+      <p>I'm invested in this community beyond the businesses I work with. I built <a href="https://askwentzville.com">Ask Wentzville</a> to help people discover local businesses and find things to do around town. It's one more way I like contributing to the place my family calls home.</p>
+
+      <h2>Have a question? Let's talk.</h2>
+      <p>You don't need to have marketing figured out before reaching out. Tell me a little about your business and what you're hoping to accomplish. We'll figure out whether I can help.</p>
+      <p class="mb-0"><a class="btn btn-primary" href={primaryCta.href}>{primaryCta.label}</a></p>
     </div>
   </section>
-
-  <CtaBand />
 </BaseLayout>

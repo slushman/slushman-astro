@@ -1,9 +1,10 @@
 ---
 import '../styles/global.css';
 import SocialHead from 'component:SocialHead';
-import { Debug } from 'astro/components';
+import JsonLd from 'component:JsonLd';
+import { siteSchema } from '../data/schema';
 
-const { description, noindex, permalink, title } = Astro.props;
+const { description, noindex, permalink, schema = [], title } = Astro.props;
 ---
 <head>
   <!-- Global Metadata -->
@@ -34,6 +35,9 @@ const { description, noindex, permalink, title } = Astro.props;
   {description && permalink && (
   <SocialHead description={description} permalink={permalink} title={title} />)}
 
+  <!-- Structured data -->
+  <JsonLd graph={[...siteSchema(), ...schema]} />
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,5 +48,7 @@ const { description, noindex, permalink, title } = Astro.props;
     rel="stylesheet">
 
   <!-- Analytics -->
+  <!-- Apply a saved "pause the pin" choice before first paint so the rings never flash. -->
+  <script is:inline>try{var d=document.documentElement;if(localStorage.getItem('pin')==='paused')d.dataset.pin='paused'}catch(e){}</script>
   <script data-host="https://microanalytics.io" data-dnt="false" src="https://microanalytics.io/js/script.js" id="ZwSg9rf6GA" async defer></script>
 </head>

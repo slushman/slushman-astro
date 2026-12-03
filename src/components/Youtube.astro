@@ -51,6 +51,7 @@ const {
   playlist = '',
   playsinline = 0,
   start = 0,
+  title = 'YouTube video player',
   videoId,
   width = 560,
 } = Astro.props;
@@ -110,11 +111,13 @@ const styledHeight = height ? 'h-[' + height + ']' : 'h-[268px]';
 ---
 <figure class={`m-0 ${styledHeight}`}>
   <iframe
+    class="aspect-video h-auto"
     allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
     allowFullScreen
     frameBorder="0"
     height={height}
     src={`${sourceUrl}?${urlParameters}`}
+    title={title}
     width={width}
   ></iframe>
 </figure>

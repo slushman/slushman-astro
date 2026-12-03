@@ -1,43 +1,58 @@
 /**
- * Slushman Digital offers, organized as the three-step plan:
- * Get found. Get chosen. Get them back.
+ * Slushman Digital's three-step plan: Get found. Get chosen. Get them back.
  *
- * Every page that shows a price reads it from here, so a price change
- * only happens in one place.
+ * One entry offer, the Local Visibility Plan, has its own page and a public
+ * price. Everything else is something I might recommend after we talk, so it
+ * appears on its step page with no price. Retired prices are saved in
+ * docs/retired-offer-pricing.md.
+ *
+ * Every page that shows a price or a call to action reads it from here, so a
+ * change only happens in one place.
  */
+
+import { SiteMeta } from '../siteMeta';
 
 export interface Faq {
   q: string;
   a: string;
+  /** Optional link shown under the answer, such as a longer guide. */
+  link?: { href: string; label: string };
 }
 
-export interface Tier {
-  name: string;
-  price: string;
-  summary: string;
-  featured?: boolean;
-}
-
+/** The one offer with its own page and a public price. */
 export interface Offer {
   id: string;
+  /** URL segment: /services/get-found/{slug}/ */
+  slug: string;
+  /** A plain service name. It is used in menus and headings, so no clever names. */
   name: string;
   tagline: string;
-  /** Short price shown on cards, e.g. "From $399/mo". */
+  /** One or two plain sentences on the list pages that make someone want to open the page. */
+  teaser: string;
+  /** One StoryBrand-style paragraph: the problem, how I guide them, what to expect and when, and the outcome. */
+  overview: string;
+  /** The ongoing monthly price, e.g. "$297/mo". */
   fromPrice: string;
-  /** Longer price explanation shown on the offer section. */
+  /** The one-time upfront price, e.g. "$397". */
+  upfrontPrice: string;
+  /** Paying for the year up front: 10 months' price, two months free, no upfront fee. Display form, e.g. "$2,970/yr". */
+  annualPrice: string;
+  /** Plain explanation of what the monthly, upfront, and annual prices each cover. */
   priceDetail: string;
-  /** Bullets for "What you get". Omit when the offer has its own detail page. */
-  includes?: string[];
-  tiers?: Tier[];
+  includes: string[];
+  /** Recommended commitment. */
   minimum: string;
   goodFit: string[];
   notFit: string[];
   faqs: Faq[];
   badge?: string;
-  /** Short teaser shown on the stage page and the services overview. */
-  summary: string;
-  /** True when the offer has a hand-built page instead of the shared offer template. */
-  customPage?: boolean;
+}
+
+/** A service I might recommend after we talk. It has no price and no page of its own. */
+export interface Recommendation {
+  id: string;
+  name: string;
+  description: string;
 }
 
 export interface Stage {
@@ -47,8 +62,98 @@ export interface Stage {
   short: string;
   promise: string;
   problem: string;
-  offers: Offer[];
+  /** Optional StoryBrand block shown under the page header. */
+  story?: {
+    heading: string;
+    empathy: string;
+    solution: string;
+    benefits: { title: string; text: string }[];
+  };
+  /** Questions shown at the bottom of the step page. Keep only the ones buyers actually ask at this step. */
+  faqs?: Faq[];
+  /** Only the first step has one. */
+  entryOffer?: Offer;
+  recommended: Recommendation[];
 }
+
+const entryOfferContent: Offer = {
+  id: 'local-visibility-plan',
+  slug: 'local-visibility-plan',
+  name: 'Local Visibility Plan',
+  badge: 'Start here',
+  tagline: 'Show up on Google Maps, get more reviews, and give people a reason to pick you.',
+  teaser:
+    'I tune up your Google Business Profile, ask your past customers for reviews, and keep the reviews coming, so the next person searching picks you.',
+  overview:
+    'When someone nearby searches for what you do, Google shows a map with three businesses on it. If you’re not one of them, that customer is calling someone else, even if your work is better. You know reviews help, but when you’re busy running the business, asking for them is the first thing to slip. I start by tuning up your Google Business Profile and asking your past customers for reviews right away, which helps Google notice you sooner and lifts your rating. Then I keep it going every month: new review requests after every job, a reply to every review, and a weekly reminder to share a photo or update, so your rating and your spot on the map stay active. New reviews start coming in the first week. Climbing the map usually takes two to three months, and you’ll get a simple monthly report showing the calls, direction requests, and website clicks it’s bringing in. No fake reviews and no long contract, just more of the right people finding you and picking you.',
+  fromPrice: '$297/mo',
+  upfrontPrice: '$397',
+  annualPrice: '$2,970/yr',
+  priceDetail:
+    '$297/mo covers the ongoing work: review requests, replies, weekly posting reminders, and your monthly report. The one-time $397 upfront covers tuning up your profile and going back to your past customers to ask for reviews right away. Pay for the year up front and you get two months free and no upfront fee: $2,970 for 12 months.',
+  includes: [
+    'A full tune-up of your Google Business Profile',
+    'A review request to your past customers right away, so your profile builds momentum sooner',
+    'Automatic review requests after every job or visit, with a follow-up for anyone who does not respond, so you never have to remember to ask',
+    'A reply to every review, good or otherwise',
+    'A weekly reminder to post a photo or update to your profile, with an idea of what to share, since fresh activity helps your ranking',
+    'A monthly report of calls, direction requests, website clicks, and new reviews',
+  ],
+  minimum: '3 months. Local search takes a little while to move, and this gives it a fair shot.',
+  goodFit: [
+    'You know you need more reviews, but asking and following up keeps slipping off your to-do list',
+    'You have happy customers who have never been asked for a review',
+    'You want a small first step before anything bigger',
+  ],
+  notFit: [
+    'You want fake reviews or review "gating". I do not do that, and Google does not like it either',
+    'You want me to message people who have never done business with you. Review requests go only to your actual customers',
+    'You do not have a physical location or service area',
+  ],
+  faqs: [
+    {
+      q: 'How fast will I see results?',
+      a: 'Review requests start working the first week. Ranking changes on Google Maps usually show up over two to three months.',
+    },
+    {
+      q: 'Who do you ask for reviews?',
+      a: 'Only your actual customers. You give me the list of people who have done business with you, and I ask them. I never contact prospects, and I never buy or write reviews. I also never offer discounts or freebies in exchange for a review, because Google does not allow it.',
+    },
+    {
+      q: 'Can’t I just do this myself?',
+      a: 'Yes. A Google Business Profile is free, and you can ask your customers for reviews yourself. What you are paying for is not having to think about it: the asking, the follow-ups, and the replies happen every week without you remembering.',
+    },
+    {
+      q: 'Do I stay in control of my Google profile?',
+      a: 'Yes. It is your profile. You add me as a manager so I can work on it, and you can remove me any time.',
+    },
+    {
+      q: 'What do I need to give you?',
+      a: 'Manager access to your Google Business Profile, a list of past customers I can ask for reviews, and one conversation so I understand your business. After that, I do the work.',
+    },
+    {
+      q: 'Why does the upfront fee exist?',
+      a: 'The one-time $397 covers tuning up your profile and asking your past customers for reviews all at once. Starting there builds up your profile so Google notices you sooner. The monthly $297 then keeps your rating and your spot on the map active. If you pay for the year up front, there is no upfront fee.',
+    },
+    {
+      q: 'What if I pay for the year up front?',
+      a: 'You pay $2,970 once, which is 10 months of the monthly price, so you get two months free. There is no upfront fee, because the profile tune-up and the past-customer review requests are included.',
+    },
+    {
+      q: 'What if I forget to ask customers for reviews?',
+      a: 'You will not have to remember. That is the most common reason a good business has few reviews: you know you need them, but asking and following up always slips behind the real work. Review requests go out automatically after every job or visit, and anyone who does not respond gets a follow-up.',
+    },
+    {
+      q: 'Do I have to sign a long contract?',
+      a: 'No. I recommend running this service for at least 3 months to see results, but there is no long contract.',
+    },
+    {
+      q: 'What is local SEO?',
+      a: 'Local SEO (local search engine optimization) is how a business shows up when people nearby search on Google or Google Maps, like "plumber near me" or "best pizza in Wentzville." It is mostly about your Google Business Profile, your reviews, and having your name, address, and phone number match everywhere online. That is exactly what this service covers.',
+      link: { href: '/post/what-is-local-seo/', label: 'Read the plain-language guide to local SEO' },
+    },
+  ],
+};
 
 export const stages: Stage[] = [
   {
@@ -56,152 +161,75 @@ export const stages: Stage[] = [
     step: 1,
     name: 'Get found',
     short: 'New customers find you first.',
-    promise: 'Show up when people nearby search for what you do.',
+    promise: 'Show up in search.',
     problem:
       'If you are not in the top few results on Google Maps, you are mostly invisible. People pick from what they see, and they rarely scroll.',
-    offers: [
+    story: {
+      heading: 'Why this is the first step',
+      empathy:
+        "You do good work, and your customers say so. But when someone nearby searches for what you do, Google shows a short list on a map. If you're not on it, that person never finds out how good you are. That's frustrating, and it isn't your fault. Nobody told you Google would become a second job.",
+      solution:
+        "That's the part I take care of. I make sure your Google Business Profile has everything Google looks for, keep it active, and ask your happy customers for reviews so you don't have to remember. Better websites and follow-up only matter once people can find you, so this is where we start.",
+      benefits: [
+        {
+          title: 'More calls from people ready to choose',
+          text: "Someone searching on a map is often ready to pick a business today. When you're on the list, you get the call.",
+        },
+        {
+          title: 'Trust before the first hello',
+          text: 'A complete profile and fresh reviews tell a stranger you are real, local, and open for business.',
+        },
+        {
+          title: 'It works while you are busy',
+          text: 'Your profile keeps showing up at night and on weekends, even when marketing is the last thing on your mind.',
+        },
+      ],
+    },
+    faqs: [
       {
-        id: 'get-found-and-get-reviews',
-        summary:
-          'I tune up your Google Business Profile, keep it fresh every week, and ask every happy customer for a review. People nearby see you first, and a call you miss still turns into a conversation.',
-        name: 'Get Found and Get Reviews',
-        badge: 'Start here',
-        tagline: 'Show up on Google Maps and give people a reason to pick you.',
-        fromPrice: '$399/mo',
-        priceDetail:
-          '$399/mo, plus a one-time $399 profile audit and tune-up. Commit to 12 months and the tune-up is free.',
-        includes: [
-          'A full audit and tune-up of your Google Business Profile',
-          'Fresh posts and photos on your profile every week',
-          'Automatic review requests after every job or visit',
-          'A reply to every review, good or otherwise',
-          'Missed-call text-back, so a call you could not answer still turns into a conversation',
-          'A monthly report of calls, direction requests, website clicks, and new reviews',
-        ],
-        minimum:
-          '3 months. Local search takes a little while to move, and this gives it a fair shot.',
-        goodFit: [
-          'You serve customers in the Wentzville area',
-          'You have happy customers who have never been asked for a review',
-          'You want a small first step before anything bigger',
-        ],
-        notFit: [
-          'You want fake reviews or review "gating". I do not do that, and Google does not like it either',
-          'You do not have a physical location or service area',
-        ],
-        faqs: [
-          {
-            q: 'How fast will I see results?',
-            a: 'Review requests start working the first week. Ranking changes on Google Maps usually show up over two to three months.',
-          },
-          {
-            q: 'Do I have to sign a long contract?',
-            a: 'No. The minimum is 3 months. After that it is month to month. The 12-month option just gets you the tune-up for free.',
-          },
-          {
-            q: 'What does missed-call text-back do?',
-            a: 'When you miss a call, the caller gets a friendly text from your business number right away. Most people would rather text than leave a voicemail anyway.',
-          },
-        ],
+        q: 'Where should I start?',
+        a: 'Most local businesses should start with the Local Visibility Plan. It is the fastest way to show up where people are already looking, and it keeps you from losing the customers who find you. Once that is working, I can tell you what to fix next.',
       },
       {
-        id: 'grow-organic-leads',
-        summary:
-          'You talk about what you know once a month. I turn it into blog posts, social posts, and video, so people already trust you before they call.',
-        name: 'Grow Organic Leads',
-        tagline: 'Become the business people already know before they need you.',
-        fromPrice: 'From $2,299/mo',
-        priceDetail:
-          'Packages from $2,299/mo. Each one has a $1,499 launch fee. Need something in between? Let’s talk.',
-        tiers: [
-          {
-            name: 'Blogs + Social',
-            price: '$2,299/mo',
-            summary:
-              'A monthly interview with you becomes 4 to 5 blog posts written for search and AI answers, plus social posts to share them.',
-          },
-          {
-            name: 'Long-form Video',
-            price: '$3,499/mo',
-            summary:
-              'Everything in Blogs + Social, plus an on-site shoot each month that becomes 4 to 5 YouTube episodes and podcast episodes.',
-          },
-          {
-            name: 'The Full Show',
-            price: '$4,999/mo',
-            featured: true,
-            summary:
-              'Everything in Long-form Video, plus about 30 short videos and daily posting. One shoot a month fills your channels for the whole month.',
-          },
-        ],
-        includes: [
-          'One monthly session with you. You talk about what you know, and I turn it into everything else',
-          'Content written for Google search, AI answers (AEO), and AI assistants (GEO)',
-          'Tracking links and call tracking, so we can see which content brings in customers',
-          'A weekly dashboard and a monthly call about results, not just views',
-        ],
-        minimum: '6 months. Content compounds, and the first few months are the slow part.',
-        goodFit: [
-          'You know your trade and can talk about it for 15 minutes without notes',
-          'You want customers who already trust you before they call',
-          'You can commit to one session a month',
-        ],
-        notFit: [
-          'You need leads this week. Look at ads or Win Back Old Leads first',
-          'You would rather not be on camera at all. Blogs + Social works without it',
-        ],
-        faqs: [
-          {
-            q: 'Do I have to write anything?',
-            a: 'No. You talk, I do the rest. You approve things before they go out.',
-          },
-          {
-            q: 'How do you know it is working?',
-            a: 'Every piece goes out with tracking links, and calls come in on tracking numbers. We count leads and booked jobs, not likes.',
-          },
-          {
-            q: 'What is the launch fee for?',
-            a: 'Setting up your channels, tracking, templates, and the first shoot plan. It is a one-time fee.',
-          },
-        ],
+        q: 'Do you do SEO?',
+        a: 'Yes. SEO (search engine optimization) is how you show up when people search Google. For a local business it mostly means a complete Google Business Profile, steady reviews, and a clear website, which is what the Local Visibility Plan and a good website cover. I also write content so AI assistants like ChatGPT can find and understand your business. That is called AEO (answer engine optimization) or GEO (generative engine optimization), which are just newer names for the same idea.',
+        link: { href: '/post/what-is-local-seo/', label: 'Read the plain-language guide to local SEO' },
       },
       {
-        id: 'get-leads-now-with-ads',
-        summary:
-          'I run your Google, Local Services, or Meta ads and track every lead, so you get customers now while the slower work grows.',
-        name: 'Get Leads Now with Ads',
-        tagline: 'Turn on the faucet while the slower stuff grows.',
-        fromPrice: '$999/mo',
-        priceDetail:
-          '$999/mo for management, plus a one-time $5,000 setup. Ad spend goes straight to Google or Meta and is separate.',
-        includes: [
-          'Campaign setup on Google Ads, Local Services Ads, or Meta',
-          'Conversion tracking, so we know which ads bring in customers',
-          'Landing pages built to convert the clicks you pay for',
-          'Ongoing testing of ads, keywords, and audiences',
-          'A monthly report on leads, cost per lead, and booked jobs',
-          'You own every ad account, always',
-        ],
-        minimum: '3 months. The first month is mostly learning what works.',
-        goodFit: [
-          'You need leads soon, not in six months',
-          'You can answer the phone (or let missed-call text-back do it)',
-          'You have room in your budget for ad spend on top of management',
-        ],
-        notFit: [
-          'Your ad budget is very small. Management fees would eat most of it',
-          'Your website is not ready to turn visitors into customers yet. Start with a website',
-        ],
-        faqs: [
-          {
-            q: 'How much should I spend on ads?',
-            a: 'It depends on your market and what a customer is worth to you. We will figure out a starting budget together before anything goes live.',
-          },
-          {
-            q: 'Who owns the ad accounts?',
-            a: 'You do. If we ever part ways, you keep everything.',
-          },
-        ],
+        q: 'How do I get recommended by AI tools like ChatGPT?',
+        a: 'No one can promise it, but these tools tend to rely on the same things Google does: a complete Google Business Profile, steady reviews, a website that says plainly what you do and where, and your business name, address, and phone number matching everywhere online. Content that answers the questions your customers ask also gets quoted. That is why both the Local Visibility Plan and content marketing help.',
+      },
+      {
+        q: 'Do reviews really matter?',
+        a: 'Yes. Reviews help Google decide who to show, and they help a stranger decide who to call. How many you have, how recent they are, and whether you reply to them all count.',
+      },
+      {
+        q: 'How long does it take to show up on Google?',
+        a: 'New reviews can start coming in the first week. Climbing the map usually takes two to three months. Content takes longer, because it builds over time.',
+      },
+      {
+        q: 'Do I need a website to get found?',
+        a: 'A good profile and steady reviews can get you found on the map without one. A website helps turn those visitors into calls and bookings, and it is what AI tools read to understand your business. That is step two.',
+        link: { href: '/services/get-chosen/', label: 'See step two: Get chosen' },
+      },
+      {
+        q: 'When would I need ads or content on top of this?',
+        a: 'Ads get you calls this week while the slower work builds. Content helps people know and trust you before they need you. Once I understand your business, I will tell you whether either one makes sense. They are priced after we talk, because the right size depends on your business.',
+      },
+    ],
+    entryOffer: entryOfferContent,
+    recommended: [
+      {
+        id: 'online-advertising',
+        name: 'Online Advertising',
+        description:
+          'Want calls this week instead of this season? I run ads that put you in front of people already searching for what you do, and I report on the calls they bring in.',
+      },
+      {
+        id: 'content-marketing',
+        name: 'Content Marketing',
+        description:
+          'Helpful articles, posts, and videos that answer the questions your customers ask, so they already know and trust you before they pick up the phone.',
       },
     ],
   },
@@ -210,79 +238,54 @@ export const stages: Stage[] = [
     step: 2,
     name: 'Get chosen',
     short: 'Visitors turn into customers.',
-    promise: 'A website that makes picking you the obvious choice.',
+    promise: 'Make it easy to choose you.',
     problem:
-      'Most small business websites are digital brochures. They look fine and do nothing. People visit, shrug, and call someone else.',
-    offers: [
+      "When someone is ready to hire, they pick the business that makes it easy. If your website is confusing, or no one picks up the phone, they go to the next one.",
+    story: {
+      heading: 'Why this is the second step',
+      empathy:
+        "You earned that customer through a search, a referral, or a good review, and then lost them in a few seconds. Maybe the website was confusing. Maybe you were on a job and missed the call. The good news is that the hard part is already done. They found you. Now we just make it easy for them to reach you.",
+      solution:
+        "First, we decide the one clear next step you want people to take. Then I make it easy. I build your website in plain words, set up so Google and AI tools like ChatGPT can find it and recommend you. And I make sure no call or message goes unanswered, even when you're busy.",
+      benefits: [
+        {
+          title: 'More people become customers',
+          text: 'When people understand what you do and get a quick answer, more of them call or book instead of moving on.',
+        },
+        {
+          title: 'You look as good as you are',
+          text: 'A clear, careful website shows a stranger you are a business they can trust, before they ever talk to you.',
+        },
+        {
+          title: 'No customer goes unanswered',
+          text: 'Missed calls get a text right away, and calls and chats can be answered around the clock, so customers do not move on to the next business.',
+        },
+      ],
+    },
+    recommended: [
       {
-        id: 'website',
-        summary:
-          'A custom site built to turn visitors into calls, bookings, and sales, with every lead followed up automatically. You own it.',
-        name: 'A Website That Brings In Customers',
-        tagline: 'Built to turn visitors into calls, bookings, and sales.',
-        fromPrice: '$3,999',
-        priceDetail:
-          '$3,999 one-time. Starting out and want to keep monthly costs low? There is a monthly payment option on a 12-month term.',
-        includes: [
-          'A custom site built to get people to call, book, or buy',
-          'Search optimization (SEO), plus optimization for AI answers (AEO) and AI assistants (GEO)',
-          'Fast loading on phones, because that is where your customers are',
-          'Every form and call goes into a CRM with automatic follow-up, so leads do not go cold',
-          'Analytics and conversion tracking from day one',
-          'You own the site',
-        ],
-        minimum: 'None for the one-time build. The monthly payment option is a 12-month term.',
-        goodFit: [
-          'Your current site is old, slow, or embarrassing',
-          'People visit your site but do not call',
-          'You want a site that works as hard as you do',
-        ],
-        notFit: [
-          'You want 40 pages of everything you have ever done',
-          'You need an online store with hundreds of products',
-        ],
-        faqs: [
-          {
-            q: 'How long does a build take?',
-            a: 'Most sites launch in four to six weeks. The biggest factor is how quickly we get your content and photos.',
-          },
-          {
-            q: 'Can I pay monthly instead?',
-            a: 'Yes. The monthly option spreads the cost over 12 months. It costs a bit more in total than paying upfront.',
-          },
-          {
-            q: 'What if I already have a site?',
-            a: 'I will look at it with you first. Sometimes a tune-up is enough. Sometimes it is cheaper to start over.',
-          },
-        ],
+        id: 'website-design',
+        name: 'Website Design',
+        description:
+          'A fast, clear website that tells visitors what you do and what to do next, so more of them call or book.',
       },
       {
-        id: 'website-care',
-        summary:
-          'Hosting, updates, and backups handled by a real person, so your site keeps working and small changes get done.',
-        name: 'Website Care',
-        tagline: 'Hosting, updates, and backups, so your site keeps working.',
-        fromPrice: '$199/mo',
-        priceDetail: '$199/mo, month to month.',
-        includes: [
-          'Hosting',
-          'Security and software updates',
-          'Backups',
-          'Small content updates each month on sites I build',
-          'A real person to email when something looks off',
-        ],
-        minimum: 'None. Month to month.',
-        goodFit: [
-          'You never want to think about plugins, updates, or hosting again',
-          'You want small changes done without writing a support ticket',
-        ],
-        notFit: ['You like doing your own updates and have the time for it'],
-        faqs: [
-          {
-            q: 'How many updates are included?',
-            a: 'Small updates like new photos, hours, or a text change are included each month, up to a set limit. Bigger projects get quoted separately.',
-          },
-        ],
+        id: 'missed-call-text-back',
+        name: 'Missed-Call Text Back',
+        description:
+          'When you miss a call, the caller gets a text right away, so they do not call the next business on the list.',
+      },
+      {
+        id: 'website-maintenance',
+        name: 'Website Maintenance and Hosting',
+        description:
+          'I handle the hosting, updates, and backups, so your site stays fast and online and you never have to think about it.',
+      },
+      {
+        id: 'ai-receptionist',
+        name: 'AI Receptionist and Web Chat',
+        description:
+          'An AI receptionist answers your calls and website chats around the clock and books appointments, even when you cannot pick up.',
       },
     ],
   },
@@ -291,108 +294,61 @@ export const stages: Stage[] = [
     step: 3,
     name: 'Get them back',
     short: 'Customers return and bring friends.',
-    promise: 'Keep the customers you already have coming back.',
+    promise: 'Keep your customers coming back.',
     problem:
-      'Getting a new customer costs a lot more than keeping one. Yet most businesses do nothing after the first visit, and those customers quietly drift away.',
-    offers: [
+      'You worked hard to win each customer. If you never follow up, they forget about you, and the next time they need you, they call someone else.',
+    story: {
+      heading: 'Why this is the third step',
+      empathy:
+        "You're busy doing the work, so following up with past customers is the first thing to slip. It's not that you don't care. There just isn't time. Meanwhile, people who liked your work drift away, and so do people who asked for a quote and never booked. They already know you. They just never heard from you again.",
+      solution:
+        'First, I find the people worth reaching: past customers and old leads who agreed to hear from you. Then I stay in touch for you with friendly texts, rewards, and offers, so they come back.',
+      benefits: [
+        {
+          title: 'More return visits',
+          text: 'Rewards give your regulars a reason to come back a little more often.',
+        },
+        {
+          title: 'Customers you already earned',
+          text: 'The people who asked about your services and never booked are still out there. I help turn them into booked jobs.',
+        },
+        {
+          title: 'Regulars who keep choosing you',
+          text: 'A friendly check-in keeps you on their mind, so when they need you again, they think of you first.',
+        },
+      ],
+    },
+    recommended: [
       {
         id: 'loyalty-program',
-        name: 'The Loyalty Program',
-        customPage: true,
-        summary:
-          'Your regulars are your best customers, and most businesses never notice when one quietly stops coming in. This gives them a reason to keep coming back, and reaches out when they drift, without you lifting a finger.',
-        tagline: 'A punch card that lives in your customers’ text messages, and brings them back when they drift.',
-        fromPrice: '$497/mo',
-        priceDetail:
-          '$497/mo, plus texting fees. Plan on about $30 to $40 a month for texts, billed separately from my fee. The exact amount depends on how many texts go out.',
-        minimum: 'To be confirmed along with pricing.',
-        goodFit: [
-          'Customers visit you often: coffee shops, smoothie bars, salons and barbers, car washes, bakeries, lunch spots',
-          'You want your regulars to come back a little more often',
-          'You would like to win back customers who quietly stopped coming in',
-        ],
-        notFit: [
-          'Customers buy from you once a year or less',
-          'You want to text an old customer list that never agreed to hear from you. Texting them without consent can bring real fines',
-        ],
-        faqs: [
-          {
-            q: 'What do I have to do?',
-            a: 'One 30-minute call, then put a sign on your counter. You pick the reward and tell me your average sale. I do the rest: setup, texting number, carrier registration, the sign, every text, and the monthly report.',
-          },
-          {
-            q: 'Do my customers need an app?',
-            a: 'No. Just their phone’s camera and text messages.',
-          },
-          {
-            q: 'Does it connect to my register?',
-            a: 'It does not need to. It runs on its own.',
-          },
-          {
-            q: 'What if someone scans from home to get free points?',
-            a: 'They would get one a day at most. For most businesses that is not worth worrying about, but I can add a code that only works at the counter if you want.',
-          },
-          {
-            q: 'What about customers who do not want texts?',
-            a: 'They can still join and get everything by email. Customers sign themselves up and can reply STOP anytime.',
-          },
-          {
-            q: 'Can you text my existing customer list?',
-            a: 'Only if those customers already agreed to get texts from you. If they did not, we grow the list from your counter and social media instead.',
-          },
-          {
-            q: 'Can I change the reward later?',
-            a: 'Yes. Text me and I will change it. You do not have to touch anything.',
-          },
-          {
-            q: 'How long until it is live?',
-            a: 'About two weeks, mostly waiting on the carrier registration.',
-          },
-        ],
+        name: 'Loyalty Program',
+        description:
+          'Rewards, check-ins, and birthday and win-back offers that keep your customers coming back.',
       },
       {
         id: 'win-back-old-leads',
-        summary:
-          'A friendly, personal campaign that reaches back out to people who asked about your services and never booked. You pay 20% of the jobs it books.',
         name: 'Win Back Old Leads',
-        badge: 'Quick win',
-        tagline: 'Turn the leads you already paid for into booked jobs.',
-        fromPrice: '20% of jobs booked',
-        priceDetail: 'A one-time campaign. I take 20% of the value of any jobs it books.',
-        includes: [
-          'A review of your old leads and past customers',
-          'A friendly, personal re-engagement campaign by text and email',
-          'Replies handled quickly so interested people get booked',
-          'A report of every appointment the campaign booked',
-        ],
-        minimum: 'None. It is a one-time campaign.',
-        goodFit: [
-          'You have a list of people who asked about your services and never booked',
-          'You want results in weeks, not months',
-        ],
-        notFit: [
-          'Your contacts never agreed to hear from you. Texting them without consent can bring real fines',
-        ],
-        faqs: [
-          {
-            q: 'Is this legal?',
-            a: 'Yes, when it is done right. We only contact people who gave you permission, from a properly registered number.',
-          },
-        ],
+        description:
+          'Remember the people who asked for a quote and then went quiet? I reach back out and turn some of them into booked jobs.',
       },
     ],
   },
 ];
 
-/** Every offer has its own page at /services/{id}/. */
-export const offerPath = (offer: { id: string }) => `/services/${offer.id}/`;
+export const entryOffer: Offer = entryOfferContent;
 
-export const allOffers = stages.flatMap((stage) =>
-  stage.offers.map((offer) => ({ ...offer, stage })),
-);
+export const entryOfferUrl = `/services/get-found/${entryOfferContent.slug}/`;
 
-/** The site's single call to action, used in the header, hero, and closing band. */
+/** The site's call to action, used in the header, hero, closing bands, and step pages. */
 export const primaryCta = {
-  label: 'Get more customers',
-  href: '/services/get-found-and-get-reviews/',
+  label: "Let's talk",
+  // TODO(Chris): point this at a request form once one exists.
+  href: `mailto:${SiteMeta.email}?subject=${encodeURIComponent("Let's talk")}`,
+};
+
+/** The call to action on the Local Visibility Plan page. */
+export const entryCta = {
+  label: 'Get started',
+  // TODO(Chris): point this at the GHL sign-up form once one exists.
+  href: `mailto:${SiteMeta.email}?subject=${encodeURIComponent('Get started: Local Visibility Plan')}&body=${encodeURIComponent("Hi Chris,\n\nI'd like to get started with the Local Visibility Plan.\n\nMy business: \nMy Google Business Profile link (if I have one): \nBest way to reach me: ")}`,
 };

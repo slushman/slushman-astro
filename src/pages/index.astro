@@ -1,145 +1,195 @@
 ---
 import BaseLayout from 'layout:BaseLayout';
 import SectionHeading from 'component:SectionHeading';
-import OfferCard from 'component:OfferCard';
-import CtaBand from 'component:CtaBand';
-import Placeholder from 'component:Placeholder';
-import PostExcerpt from 'component:PostExcerpt';
+import WaveEdge from 'component:WaveEdge';
 import { SiteMeta } from '../siteMeta';
-import { stages, primaryCta } from '../data/offers';
-import { getCollection } from 'astro:content';
-import { getSortedPosts } from 'utils';
+import { entryOffer, entryOfferUrl, primaryCta } from '../data/offers';
+import { pageSchema } from '../data/schema';
 
 const { url } = Astro.request;
-const posts = await getCollection('blog', ({ data }) => data.draft !== true);
-const latestPosts = getSortedPosts(posts, 3);
-const starter = stages[0].offers[0];
+const painPoints = [
+  { icon: 'pin', title: 'Invisible on Maps', text: 'Customers search for your service, see your competitors first, and call them instead.' },
+  { icon: 'exit', title: 'Unclear Websites That Leak Leads', text: "Visitors land on your page, can't tell what you do or what to do next, and leave before ever reaching out." },
+  { icon: 'once', title: 'One-and-Done Buyers', text: 'You work hard to win a new customer, only to watch them forget about you after one visit.' },
+];
+const pillars = [
+  { number: 1, title: 'Get found', summary: 'I tune up and manage your Google Business Profile so people nearby see you first.', href: '/services/get-found/' },
+  { number: 2, title: 'Get chosen', summary: 'I build fast, clear websites that turn clicks into calls and booked jobs.', href: '/services/get-chosen/' },
+  { number: 3, title: 'Get them back', summary: 'I follow up with your customers, so first-time customers become regulars.', href: '/services/get-them-back/' },
+];
+const steps = [
+  { number: 1, title: 'Tell me about your business', text: "Reach out and tell me what you do and who you serve. I'll look at how people find you today and what's holding it back." },
+  { number: 2, title: 'I tune it up', text: 'I fix your Google Business Profile, ask your past customers for reviews, and keep new ones coming in.' },
+  { number: 3, title: 'See what it brings in', text: 'You get a simple monthly report of calls, direction requests, and new reviews. Then I tell you which step to fix next.' },
+];
+const schema = pageSchema({
+  url: `${SiteMeta.url}/`,
+  name: 'Slushman Digital | More customers for Wentzville-area businesses',
+  description: SiteMeta.description,
+});
 ---
 
-<BaseLayout description={SiteMeta.description} permalink={url} showSkip={false} title="Slushman Digital | More customers for Wentzville-area businesses">
+<BaseLayout description={SiteMeta.description} permalink={url} schema={schema} title="Slushman Digital | More customers for Wentzville-area businesses">
   <!-- Hero -->
-  <section class="dark-section pt-12 pb-20" id="content">
-    <h1 class="text-4xl md:text-6xl mt-0 mb-6 max-w-[18ch]">More customers. Less marketing guesswork.</h1>
-    <p class="text-xl max-w-prose mb-8">
-      I help local businesses get found on Google, turn visitors into customers, and keep them coming back. You run the business. I'll handle the part where people find it.
-    </p>
-    <a class="btn btn-primary" href={primaryCta.href}>{primaryCta.label}</a>
+  <section class="dark-section hero relative overflow-hidden mb-0 pt-20 pb-40 md:pt-32 md:pb-64" id="content">
+    <div class="hero-text relative z-10">
+      <h1 class="text-5xl md:text-6xl lg:text-7xl mt-0 mb-8 max-w-[18ch]">More Customers for Wentzville Businesses</h1>
+      <p class="text-2xl md:text-3xl max-w-prose mb-10">
+        I look at how your customers find you, choose you, and come back, then I fix the step that's costing you the most.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a class="btn btn-primary text-xl" href={primaryCta.href}>{primaryCta.label}</a>
+        <a class="btn btn-secondary text-xl" href="#solution">See My Three Steps</a>
+      </div>
+      <p class="mt-8 mb-0 text-xl font-semibold text-lightblue"><span class="tag-beat">Get found.</span> <span class="tag-beat">Get chosen.</span> <span class="tag-beat">Get them back.</span></p>
+    </div>
+
+    <!-- Map pin that drops in and pings: "get found". It is a button with no visible label:
+         click it (or press Enter or Space) to stop the pinging. Disabled until JavaScript runs. -->
+    <button aria-label="Pause pin animation" class="pin-button hero-float hidden md:block absolute z-10 right-[calc(10%-40px)] bottom-40 lg:bottom-48 w-60 h-[212px]" data-pin-toggle disabled type="button">
+    <svg aria-hidden="true" class="block w-full h-full" focusable="false" viewBox="-40 0 240 212">
+      <ellipse class="hero-ping fill-none stroke-brightblue" cx="80" cy="168" rx="70" ry="18" stroke-width="3" />
+      <ellipse class="hero-ping hero-ping-2 fill-none stroke-lightblue" cx="80" cy="168" rx="70" ry="18" stroke-width="3" />
+      <g class="hero-pin">
+        <path d="M80 8C52 8 30 30 30 58c0 36 50 100 50 100s50-64 50-100C130 30 108 8 80 8Z" fill="#41b7fb" />
+        <circle cx="80" cy="58" r="20" fill="#023451" />
+      </g>
+    </svg>
+    </button>
+
+    <!-- Rolling hills. The front layer matches the next section so the hero flows into it. -->
+    <svg aria-hidden="true" class="absolute bottom-0 left-0 w-full h-32 md:h-52" focusable="false" preserveAspectRatio="none" viewBox="0 0 1440 200">
+      <path class="hill-back" d="M0,110 C240,50 480,140 720,90 C960,40 1200,120 1440,70 L1440,200 L0,200 Z" fill="#41b7fb" opacity="0.3" />
+      <path class="hill-mid" d="M0,145 C300,95 520,165 800,125 C1060,90 1250,155 1440,120 L1440,200 L0,200 Z" fill="#90C8E8" opacity="0.6" />
+      <path class="fill-lightblue dark:fill-medblue" d="M0,180 C320,140 640,190 960,165 C1180,148 1330,175 1440,160 L1440,200 L0,200 Z" />
+    </svg>
   </section>
 
   <!-- Problem -->
-  <section class="light-section">
-    <SectionHeading eyebrow="Sound familiar?" title="Being great at what you do doesn't make the phone ring.">
-      <p class="max-w-prose">
-        New customers can't find you. Leads go cold while you're busy doing the actual work. And last year's customers have forgotten you exist. Not because they didn't like you. They're just busy too.
-      </p>
-      <p class="max-w-prose mb-0">
-        Meanwhile, every agency wants to sell you "impressions" and "engagement." You can't deposit impressions.
+  <section class="blue-section relative overflow-hidden pt-16 pb-28">
+    <SectionHeading title="Being the Best in Town Doesn't Matter If Nobody Can Find You.">
+      <p class="text-xl max-w-prose mb-0">
+        Local businesses lose great customers to competitors who simply show up higher on Google.
       </p>
     </SectionHeading>
+    <ul class="list-reset grid gap-4 md:grid-cols-3 mb-8">
+      {painPoints.map((point) => (
+        <li class="card reveal border-2 border-medblue dark:border-brightblue">
+          <svg aria-hidden="true" class="mb-3 text-darkblue dark:text-lightblue" fill="none" focusable="false" height="44" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 48 48" width="44">
+            {point.icon === 'pin' && (
+              <>
+                <path d="M24 5c-7.2 0-12.5 5.4-12.5 12 0 9 12.5 25 12.5 25s12.5-16 12.5-25c0-6.6-5.3-12-12.5-12Z" stroke-dasharray="4 5" />
+                <circle cx="24" cy="17" r="4.5" />
+              </>
+            )}
+            {point.icon === 'exit' && (
+              <>
+                <rect height="30" rx="4" width="24" x="3" y="9" />
+                <path d="M3 17h24" />
+                <path d="M30 31h9m-4.5-4.5 4.5 4.5-4.5 4.5" />
+              </>
+            )}
+            {point.icon === 'once' && (
+              <>
+                <circle cx="24" cy="24" r="18" />
+                <path d="m16 24 6 6 11-12" />
+                <circle cx="24" cy="24" r="21.5" stroke-dasharray="3 6" />
+              </>
+            )}
+          </svg>
+          <h3 class="mt-0 mb-2">{point.title}</h3>
+          <p class="mb-0">{point.text}</p>
+        </li>
+      ))}
+    </ul>
+    <a class="btn btn-primary" href={primaryCta.href}>{primaryCta.label}</a>
+    <WaveEdge />
   </section>
 
-  <!-- Founder note -->
-  <section class="blue-section py-12">
-    <div class="flex flex-col sm:flex-row gap-6 items-start">
+  <!-- Solution: the three pillars -->
+  <section class="light-section" id="solution">
+    <SectionHeading title="Three Steps. I Tell You Which One to Fix First.">
+      <p class="max-w-prose mb-0">Most businesses are strong at one or two of these and leaking customers at the third. I figure out which, and we start there.</p>
+    </SectionHeading>
+    <ol class="list-reset grid gap-4 md:grid-cols-3">
+      {pillars.map((pillar) => (
+        <li class="card card-lift reveal flex flex-col">
+          <span class="num-pop font-merri text-4xl font-bold text-medblue dark:text-white">{pillar.number}</span>
+          <h3 class="mt-2 mb-2">{pillar.title}</h3>
+          <p class="mb-4 flex-1">{pillar.summary}</p>
+          <a class="font-semibold" href={pillar.href}>What this step covers <span aria-hidden="true" class="nudge">&rarr;</span></a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- The first step I usually recommend -->
+  <section class="light-section pt-0">
+    <SectionHeading eyebrow="Where I usually start" title={entryOffer.name}>
+      <p class="max-w-prose mb-0">{entryOffer.teaser}</p>
+    </SectionHeading>
+    <div class="card card-lift reveal flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
+      <p class="price mb-0">{entryOffer.fromPrice} + {entryOffer.upfrontPrice} upfront</p>
+      <a class="font-semibold" href={entryOfferUrl}>What's included <span aria-hidden="true" class="nudge">&rarr;</span></a>
+    </div>
+  </section>
+
+  <!-- The guide: empathy and authority -->
+  <section class="blue-section relative overflow-hidden pt-12 pb-24">
+    <div class="reveal flex flex-col sm:flex-row gap-6 items-start">
       <img alt="Caricature of Chris Wilcoxson" class="rounded-full w-32 h-32 object-cover flex-none" height="128" src="/cjw-caricature.webp" width="128" />
       <div>
         <p class="eyebrow text-darkblue dark:text-offwhite">Your guide</p>
         <h2 class="mt-0">Hi, I'm Chris.</h2>
         <p class="max-w-prose">
-          I've been building websites for businesses for more than a decade, and now I do it here in Wentzville. I'm also the person behind <a href="/work/ask-wentzville/">Ask Wentzville</a>.
+          Wentzville has plenty of good businesses and people who are really good at what they do. But being good at your work doesn't automatically mean people find you, understand what makes you different, or think of you when they need you. I want to help with that, without asking you to become a marketing expert.
         </p>
         <p class="max-w-prose">
-          Slushman Digital is just me. No account managers, no hand-offs, no mystery invoices. I set up the systems that bring you customers, make them run without you, and report on the only number that matters: how many new customers came in.
+          I have a habit of figuring things out. Over the years, that's meant building websites, learning marketing, and developing software. I explain what makes sense and why in normal human language, then handle the work. The nerdy details are my job, not yours.
+        </p>
+        <p class="max-w-prose">
+          I'm invested in this community, too. I built <a href="https://askwentzville.com">Ask Wentzville</a> to help people discover local businesses and find things to do around town. Slushman Digital is just me, so you always talk to the person doing the work.
         </p>
         <a class="font-semibold" href="/about/">More about me</a>
       </div>
     </div>
+    <WaveEdge />
   </section>
 
-  <!-- The plan -->
-  <section class="light-section">
-    <SectionHeading eyebrow="The plan" title="Get found. Get chosen. Get them back.">
-      <p class="max-w-prose mb-0">Three steps to more customers. Start with one, add the rest when you're ready. Prices are right here, so you can rule me in or out in about ten seconds.</p>
+  <!-- The plan: three easy steps to get started -->
+  <section class="light-section" id="how-it-works">
+    <SectionHeading eyebrow="How it works" title="Working with me starts with a conversation.">
+      <p class="max-w-prose mb-0">No pitch deck and no long contract. Here's what happens after you reach out.</p>
     </SectionHeading>
-    <div class="grid gap-10">
-      {stages.map((stage) => (
-        <div>
-          <div class="flex items-baseline gap-3 mb-4">
-            <span class="font-merri text-4xl font-bold text-medblue dark:text-brightblue">{stage.step}</span>
-            <div>
-              <h3 class="m-0"><a class="no-underline text-current" href={`/services/${stage.slug}/`}>{stage.name}</a></h3>
-              <p class="m-0">{stage.short}</p>
-            </div>
-          </div>
-          <div class="grid gap-4 md:grid-cols-3">
-            {stage.offers.map((offer) => <OfferCard offer={offer} stage={stage} />)}
-          </div>
-        </div>
+    <ol class="list-reset grid gap-4 md:grid-cols-3 mb-8">
+      {steps.map((step) => (
+        <li class="card reveal">
+          <span class="num-pop font-merri text-4xl font-bold text-medblue dark:text-white">{step.number}</span>
+          <h3 class="mt-2 mb-2">{step.title}</h3>
+          <p class="mb-0">{step.text}</p>
+        </li>
       ))}
-    </div>
+    </ol>
+    <a class="btn btn-primary" href={primaryCta.href}>{primaryCta.label}</a>
   </section>
-
-  <!-- Results -->
-  <section class="dark-section">
-    <SectionHeading eyebrow="Measured in customers" title="Real results from real businesses" />
-    <div class="grid gap-4 md:grid-cols-3">
-      <article class="card">
-        <h3 class="mt-0">Ask Wentzville</h3>
-        <Placeholder note="Lead with one headline number, such as monthly visitors or businesses listed." />
-        <p>A local guide that connects Wentzville residents with the businesses they're looking for.</p>
-        <a class="font-semibold" href="/work/ask-wentzville/">Read the story</a>
-      </article>
-      <article class="card">
-        <Placeholder note="Second case study: a client, one headline number, and one sentence." />
-      </article>
-      <article class="card">
-        <Placeholder note="Third case study: a client, one headline number, and one sentence." />
-      </article>
-    </div>
-  </section>
-
-  <!-- Starter offer -->
-  <section class="light-section">
-    <div class="card md:flex md:items-center md:justify-between gap-8">
-      <div>
-        <p class="eyebrow">Not sure where to start?</p>
-        <h2 class="mt-0">Start with {starter.name}.</h2>
-        <p class="max-w-prose mb-0">{starter.tagline} {starter.priceDetail}</p>
-      </div>
-      <a class="btn btn-primary mt-6 md:mt-0 flex-none" href={primaryCta.href}>{primaryCta.label}</a>
-    </div>
-  </section>
-
-  <!-- Testimonials -->
-  <section class="light-section pt-0">
-    <SectionHeading eyebrow="Don't take my word for it" title="What clients say" />
-    <Placeholder note="Three to five client quotes, each with a name, role, and business." />
-  </section>
-
-  <!-- Stakes and success -->
-  <section class="blue-section py-12">
-    <div class="grid gap-8 md:grid-cols-2">
-      <div>
-        <h2 class="mt-0">What happens if nothing changes?</h2>
-        <p class="mb-0">Doing nothing is a plan too. It's just the plan where the business down the road gets your calls.</p>
-      </div>
-      <div>
-        <h2 class="mt-0">What it looks like when it works</h2>
-        <p class="mb-0">A phone that rings. A calendar that fills itself. Reviews you didn't have to beg for. And more time to do the work you actually like.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Blog -->
-  <section class="light-section">
-    <SectionHeading eyebrow="From the blog" title="Straight answers, no agency fluff" />
-    <div class="grid sm:gap-2 sm:grid-cols-post-list">
-      {latestPosts.map(({ data, slug }) => (
-        <PostExcerpt date={data.pubDate} description={data.description} slug={slug} title={data.title} />
-      ))}
-    </div>
-    <p class="mt-4"><a href="/posts/">Read the blog</a></p>
-  </section>
-
-  <CtaBand />
 </BaseLayout>
+
+<script>
+  // Click the hero pin to stop (or restart) its pinging. The choice is remembered on this device.
+  const pin = document.querySelector<HTMLButtonElement>('[data-pin-toggle]');
+  if (pin) {
+    pin.disabled = false;
+    const root = document.documentElement;
+    const render = () => {
+      pin.setAttribute('aria-label', root.dataset.pin === 'paused' ? 'Play pin animation' : 'Pause pin animation');
+    };
+    pin.addEventListener('click', () => {
+      const paused = root.dataset.pin !== 'paused';
+      if (paused) root.dataset.pin = 'paused';
+      else delete root.dataset.pin;
+      try { localStorage.setItem('pin', paused ? 'paused' : 'playing'); } catch {}
+      render();
+    });
+    render();
+  }
+</script>

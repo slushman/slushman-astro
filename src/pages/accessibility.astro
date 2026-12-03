@@ -1,0 +1,58 @@
+---
+import BaseLayout from 'layout:BaseLayout';
+import SectionHeading from 'component:SectionHeading';
+import { SiteMeta } from '../siteMeta';
+import { pageSchema } from '../data/schema';
+
+const permalink = `${SiteMeta.url}/accessibility/`;
+const description = 'How Slushman Digital builds for accessibility, how the site is tested, what is still not perfect, and how to tell me about a problem.';
+const schema = pageSchema({
+  url: permalink,
+  name: 'Accessibility statement | Slushman Digital',
+  description,
+  crumbs: [
+    { name: 'Home', url: `${SiteMeta.url}/` },
+    { name: 'Accessibility', url: permalink },
+  ],
+});
+---
+<BaseLayout description={description} permalink={permalink} schema={schema} title="Accessibility statement | Slushman Digital">
+  <section class="dark-section mb-0 pb-8" id="content">
+    <SectionHeading level="h1" eyebrow="Accessibility" title="Everyone should be able to use this site.">
+      <p class="text-xl max-w-prose mb-0">Whether you use a screen reader, a keyboard, voice control, a phone, or just need bigger text, this site should work for you. Here is what I do to make that true, and where I still fall short.</p>
+    </SectionHeading>
+  </section>
+
+  <section class="light-section pt-8">
+    <div class="max-w-prose">
+      <h2 class="mt-0">The standard I build to</h2>
+      <p>I build this site to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA. Where I can, I go further and meet Level AAA. WCAG is the international standard for accessible websites.</p>
+
+      <h2>What I do</h2>
+      <ul class="check-list mb-6">
+        <li><strong>Readable color.</strong> Text meets a 7:1 contrast ratio against its background, in both light and dark mode. That is the AAA level.</li>
+        <li><strong>Works with a keyboard.</strong> You can reach everything with Tab, Enter, and Space. A visible outline shows where you are, and a skip link at the top jumps past the menu.</li>
+        <li><strong>Clear structure.</strong> Pages use real headings, lists, and landmarks, so screen reader users can move around quickly.</li>
+        <li><strong>Calm motion.</strong> The only animation that repeats is the map pin on the home page, and you can click it to stop it. Scroll effects only move while you scroll, and if your device is set to reduce motion, the site turns animation off.</li>
+        <li><strong>Fits any screen.</strong> The layout works down to 320 pixels wide and when you zoom in, with no sideways scrolling, except inside long code samples, which scroll in their own box.</li>
+        <li><strong>Easy to tap.</strong> Buttons and menu links are at least 44 pixels tall.</li>
+        <li><strong>Follows your settings.</strong> The site switches to dark mode when your device does.</li>
+      </ul>
+
+      <h2>How I check</h2>
+      <p>I run an automated accessibility scanner (axe) on every page of the site, in light mode, in dark mode, and at a narrow phone width. I also walk through key pages using only a keyboard. Automated tools only find part of the problems, so I keep testing by hand too.</p>
+
+      <h2>What is not perfect yet</h2>
+      <ul class="check-list mb-6">
+        <li><strong>Older blog posts.</strong> Some were written years ago. I have fixed the structural problems I found, but a few may still read awkwardly with a screen reader.</li>
+        <li><strong>Other people's embeds.</strong> Videos and code demos from sites like YouTube and CodePen come with their own players. I cannot control how accessible those are. If you need a transcript, ask me.</li>
+        <li><strong>Not every AAA rule.</strong> Some Level AAA rules do not fit a site like this. For example, I do not write every technical post at a lower-secondary reading level.</li>
+      </ul>
+
+      <h2>Found a problem? Tell me.</h2>
+      <p>If something on this site is hard to use, or you need information in another format, email me at <a href={`mailto:${SiteMeta.email}`}>{SiteMeta.email}</a>. Tell me the page and what got in your way. I read every message myself, reply within one business day, and fix real barriers as fast as I can.</p>
+
+      <p class="mb-0 text-base">Last reviewed December 2, 2026.</p>
+    </div>
+  </section>
+</BaseLayout>

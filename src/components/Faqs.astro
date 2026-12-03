@@ -7,10 +7,11 @@ interface Props {
 const { faqs } = Astro.props;
 ---
 <div class="grid gap-2">
-  {faqs.map(({ q, a }) => (
+  {faqs.map(({ q, a, link }) => (
     <details class="faq">
       <summary>{q}</summary>
       <p class="mt-2 mb-0">{a}</p>
+      {link && <p class="mt-2 mb-0"><a class="font-semibold" href={link.href}>{link.label}</a></p>}
     </details>
   ))}
 </div>

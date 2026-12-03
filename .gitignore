@@ -19,8 +19,13 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
-\n.astro
+# Astro's generated types and content cache
+.astro/
 
 # repoql files
 *.rqtj
 .repoql/*
+*.rqdoc
+
+# plan execution scratch
+.superpowers/

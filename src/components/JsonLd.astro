@@ -1,0 +1,10 @@
+---
+interface Props {
+  /** Schema.org nodes, rendered together as one @graph. */
+  graph: Record<string, unknown>[];
+}
+const { graph } = Astro.props;
+// "<" is escaped so page text can never close the script tag.
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<script type="application/ld+json" set:html={json} />

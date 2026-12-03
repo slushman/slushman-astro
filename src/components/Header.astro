@@ -1,35 +1,93 @@
 ---
 import SiteTitle from 'component:SiteTitle';
-import { primaryCta } from '../data/offers';
+import { entryOfferUrl, stages } from '../data/offers';
 
 const { url } = Astro.request;
 const { pathname } = new URL(url);
 
+// Services is a dropdown built from the offer data, so a new service appears here automatically.
 const links = [
-  { label: 'Services', href: '/services/' },
   { label: 'Work', href: '/work/' },
   { label: 'About', href: '/about/' },
   { label: 'Blog', href: '/posts/' },
 ];
 
 const isCurrent = (href: string) => pathname.startsWith(href.replace(/\/$/, ''));
+const inServices = isCurrent('/services/');
+const linkClass = 'text-offwhite no-underline hover:underline aria-[current=page]:underline';
 ---
-<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="relative flex flex-wrap items-center justify-between gap-4">
   <p class="m-0 leading-none"><SiteTitle /></p>
   <nav aria-label="Main">
     <ul class="list-reset flex flex-wrap items-center gap-x-6 gap-y-2 text-lg">
+      <li>
+        <!-- A native disclosure: it opens and closes with click, tap, Enter, and Space, even without JavaScript. -->
+        <details class="group" data-services-menu>
+          <summary
+            class:list={[
+              'flex cursor-pointer list-none items-center gap-1 py-2 text-offwhite hover:underline [&::-webkit-details-marker]:hidden',
+              inServices && 'underline',
+            ]}
+          >
+            Services
+            <svg aria-hidden="true" class="h-4 w-4 transition-transform group-open:rotate-180" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
+          <div class="absolute left-0 right-0 top-full z-50 mt-2 rounded-lg border border-white/20 bg-darkblue p-6 text-base shadow-lg">
+            <div class="grid gap-6 md:grid-cols-3">
+              {stages.map((stage) => (
+                <div>
+                  <p class="eyebrow mb-2 mt-0 text-lightblue">Step {stage.step}</p>
+                  <p class="mb-2 mt-0 text-lg font-semibold">
+                    <a aria-current={pathname === `/services/${stage.slug}/` ? 'page' : undefined} class={linkClass} href={`/services/${stage.slug}/`}>{stage.name}</a>
+                  </p>
+                  <p class="mb-2 mt-0">{stage.short}</p>
+                  {stage.entryOffer && (
+                    <p class="mb-0">
+                      <a
+                        aria-current={pathname === entryOfferUrl ? 'page' : undefined}
+                        class={linkClass}
+                        href={entryOfferUrl}
+                      >{stage.entryOffer.name}</a>
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </details>
+      </li>
       {links.map(({ label, href }) => (
         <li>
           <a
             aria-current={isCurrent(href) ? 'page' : undefined}
-            class="text-offwhite no-underline hover:underline aria-[current=page]:underline"
+            class={linkClass}
             href={href}
           >{label}</a>
         </li>
       ))}
-      <li>
-        <a class="btn btn-primary" href={primaryCta.href}>{primaryCta.label}</a>
-      </li>
     </ul>
   </nav>
 </div>
+
+<script>
+  // Close the Services menu on Escape (and return focus to its button), when focus or a click moves outside it.
+  const menu = document.querySelector<HTMLDetailsElement>('[data-services-menu]');
+  if (menu) {
+    const summary = menu.querySelector('summary');
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        summary?.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+    menu.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (menu.open && next && !menu.contains(next)) menu.open = false;
+    });
+  }
+</script>

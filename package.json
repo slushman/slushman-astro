@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev --open",
     "build": "astro build",
+    "check:dist": "node scripts/check-dist.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

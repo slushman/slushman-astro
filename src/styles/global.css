@@ -12,7 +12,7 @@
 
 @layer base {
   a {
-    @apply text-brightblue underline;
+    @apply text-linkblue dark:text-lightblue underline;
   }
 
   pre {
@@ -47,9 +47,18 @@
     @apply content-width;
   }
 
+  /*
+   * Headings in a post belong to the text below them, so they sit closer to it than to the text above.
+   * content-width gives every child a 1.5em bottom margin, and em scales with the heading's font size,
+   * which made the gap under a heading bigger than the gap above it. Half of that keeps it clearly closer.
+   */
+  .post > :is(h2, h3, h4) {
+    margin-bottom: 0.75em;
+  }
+
   .post > pre {
     @apply mt-0 my-auto mb-6 p-4;
-    --pad: calc(100vw / 2 - 60rem / 2);
+    --pad: max(clamp(1.25rem, 4vw, 2.5rem), calc(100vw / 2 - 60rem / 2));
     padding-left: var(--pad);
     padding-right: var(--pad);
   }
@@ -64,6 +73,11 @@
 
   .post > ul li {
     margin-inline-start: 1.25em;
+  }
+
+  /* Numbers hang outside the list item, so ordered lists need the same indent bullets get, a little wider for "10." */
+  .post > ol li {
+    margin-inline-start: 1.5em;
   }
 
   .video-thumbnail::after {
@@ -83,17 +97,17 @@
 @tailwind components;
 
 @layer components {
+  /*
+   * Side padding. It centers the content in a 64rem column on wide screens, and never drops below a
+   * gutter that grows with the screen: 1.25rem on phones up to 2.5rem on tablets. The old formula
+   * (100vw / 2 - 32rem) goes negative below 1024px, and a negative padding is ignored, so text
+   * touched the edge of the window on tablets. rem keeps headings and paragraphs lined up.
+   */
   .content-width {
-    --pad: 1em;
+    --pad: max(clamp(1.25rem, 4vw, 2.5rem), calc(100vw / 2 - 64rem / 2));
     padding-left: var(--pad);
     padding-right: var(--pad);
     margin: 0px 0px 1.5em;
-  }
-
-  @media screen and (min-width: 845px) {
-    .content-width {
-      --pad: calc(100vw / 2 - 50rem / 2);
-    }
   }
 
   .blue-section {
@@ -113,19 +127,29 @@
   }
 
   .eyebrow {
-    @apply font-sans text-sm font-semibold uppercase tracking-widest text-medblue dark:text-brightblue mb-2;
+    @apply font-sans text-sm font-semibold uppercase tracking-widest text-medblue dark:text-lightblue mb-2;
   }
 
   .dark-section .eyebrow {
-    @apply text-brightblue;
+    @apply text-lightblue;
+  }
+
+  /* Cards are white in light mode and medium blue in dark mode (and in dark sections). */
+  .card .eyebrow {
+    @apply text-medblue dark:text-offwhite;
+  }
+
+  .dark-section .card .eyebrow {
+    @apply text-offwhite;
   }
 
   .btn {
     @apply inline-block rounded-md px-5 py-3 font-semibold no-underline text-base leading-tight;
   }
 
-  .btn-primary {
-    @apply bg-brightblue text-darkblue hover:bg-lightblue;
+  /* Doubled selector so section link colors (.blue-section a, .card a) can't override the white text. */
+  .btn.btn-primary {
+    @apply bg-accent text-white hover:bg-accenthover;
   }
 
   .btn-secondary {
@@ -144,8 +168,19 @@
     @apply text-linkblue dark:text-lightblue;
   }
 
-  .dark-section a:not(.btn), .dark-section .card a {
+  .dark-section a:not(.btn) {
     @apply text-lightblue;
+  }
+
+  /* Light blue links only reach about 3.5:1 on the medium blue card, so cards use white there. */
+  .dark-section .card a {
+    @apply text-white;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .card a {
+      @apply text-white;
+    }
   }
 
   .badge {
@@ -161,7 +196,7 @@
   }
 
   .faq summary {
-    @apply cursor-pointer font-semibold;
+    @apply cursor-pointer font-semibold py-2 -my-2;
   }
 
   .check-list {
@@ -174,7 +209,7 @@
 
   .check-list li::before {
     content: "✓";
-    @apply absolute left-0 font-bold text-medblue dark:text-brightblue;
+    @apply absolute left-0 font-bold text-medblue dark:text-lightblue;
   }
 
   .x-list li::before {
@@ -208,3 +243,184 @@ html {
   scroll-behavior: smooth;
 }
 
+
+/* Home hero flourish: pure CSS, transform/opacity only, no JS.
+   Hills drift, a map pin drops in and pings, the tagline reveals in three beats. */
+@keyframes hill-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(10px); }
+}
+@keyframes pin-drop {
+  0% { opacity: 0; transform: translateY(-48px); }
+  60% { opacity: 1; transform: translateY(6px); }
+  80% { transform: translateY(-4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes pin-ping {
+  0% { opacity: 0.7; transform: scale(0.3); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hill-back { animation: hill-drift 5s ease-in-out 1 forwards; }
+.hill-mid { animation: hill-drift 4s ease-in-out 1 forwards; }
+.hero-pin { opacity: 0; animation: pin-drop 0.9s 0.5s cubic-bezier(0.3, 0.7, 0.4, 1) forwards; }
+.hero-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: pin-ping 2.6s 1.6s ease-out infinite;
+}
+.hero-ping-2 { animation-delay: 2.9s; }
+/* The pin is a button: click it to stop the rings. It has no visible label, so keep it looking like artwork. */
+.pin-button { padding: 0; border: 0; background: none; cursor: pointer; }
+[data-pin="paused"] .hero-ping { display: none; }
+.tag-beat { display: inline-block; opacity: 0; animation: rise-in 0.6s ease-out forwards; }
+.tag-beat:nth-child(1) { animation-delay: 0.3s; }
+.tag-beat:nth-child(2) { animation-delay: 0.7s; }
+.tag-beat:nth-child(3) { animation-delay: 1.1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hill-back, .hill-mid, .hero-ping { animation: none; }
+  .hero-ping { display: none; }
+  .hero-pin, .tag-beat { animation: none; opacity: 1; }
+}
+
+/* Scroll reveal: cards fade up as they enter the viewport. CSS scroll-driven
+   animation, no JS. Browsers without support just show the cards normally. */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 40%;
+    }
+  }
+}
+
+/* ---- Home page polish: hover, parallax, icons, number pop. CSS only. ---- */
+
+/* Text links: the underline thickens and the color shifts on hover and focus.
+   Scoped to page sections so the header and footer keep their own styling.
+   Where a color shift would drop contrast (dark text on the light blue band),
+   only the underline changes. */
+:is(.light-section, .blue-section, .dark-section) a:not(.btn) {
+  text-underline-offset: 0.2em;
+  transition: color 0.15s ease, text-decoration-thickness 0.15s ease;
+}
+:is(.light-section, .blue-section, .dark-section) a:not(.btn):is(:hover, :focus-visible) {
+  text-decoration-thickness: 3px;
+}
+.light-section a:not(.btn):is(:hover, :focus-visible) { color: #02557f; }
+.dark-section a:not(.btn):is(:hover, :focus-visible) { color: #fff; }
+.card a:not(.btn):is(:hover, :focus-visible) { color: #023451; }
+/* Cards and the blue band are medium blue in dark mode (and cards inside dark
+   sections always are). Light blue is only 3.5:1 there, so links stay white and
+   only the underline changes. */
+.dark-section .card a:not(.btn):is(:hover, :focus-visible) { color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .light-section a:not(.btn):is(:hover, :focus-visible) { color: #90C8E8; }
+  .blue-section a:not(.btn):is(:hover, :focus-visible),
+  .card a:not(.btn):is(:hover, :focus-visible) { color: #fff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.light-section, .blue-section, .dark-section) a:not(.btn) { transition: none; }
+}
+
+/* Footer links. The footer is always dark navy, so hover goes to white (13:1)
+   with the thicker underline. Social icons use the bright blue instead, since
+   they have no underline to show the change. */
+footer a:not(.social-link) {
+  text-underline-offset: 0.2em;
+  transition: color 0.15s ease, text-decoration-thickness 0.15s ease;
+}
+footer a:not(.social-link):is(:hover, :focus-visible) { color: #fff; text-decoration-thickness: 3px; }
+footer a.social-link { transition: color 0.15s ease, translate 0.2s ease; }
+footer a.social-link svg { fill: currentColor; }
+footer a.social-link:is(:hover, :focus-visible) { color: #41b7fb; translate: 0 -2px; }
+@media (prefers-reduced-motion: reduce) {
+  footer a { transition: none; }
+  footer a.social-link:is(:hover, :focus-visible) { translate: none; }
+}
+
+/* Buttons and linked cards use `translate` (not `transform`) so they never
+   fight the scroll-reveal animation, which owns `transform`. */
+.btn { transition: translate 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
+.btn.btn-primary:hover { translate: 0 -2px; box-shadow: 0 4px 14px rgba(65, 183, 251, 0.22); }
+.btn-secondary:hover { translate: 0 -2px; }
+.btn:active { translate: 0 0; }
+
+.card-lift { transition: translate 0.25s ease, box-shadow 0.25s ease; }
+.card-lift:hover, .card-lift:focus-within { translate: 0 -6px; box-shadow: 0 14px 30px rgba(2, 52, 81, 0.18); }
+.nudge { display: inline-block; transition: translate 0.2s ease; }
+.card-lift:hover .nudge, .card-lift:focus-within .nudge { translate: 5px 0; }
+
+
+/* Scroll-driven bits (no JS). Unsupported browsers just show things normally. */
+@keyframes hero-rise { to { translate: 0 -70px; } }
+@keyframes hero-lag { to { translate: 0 36px; } }
+@keyframes hill-sink { to { translate: 0 var(--sink); } }
+@keyframes num-pop {
+  from { opacity: 0; scale: 0.5; }
+  70% { scale: 1.12; }
+  to { opacity: 1; scale: 1; }
+}
+.num-pop { display: inline-block; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero { view-timeline: --hero block; }
+    .hero-float { animation: hero-rise linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    .hero-text { animation: hero-lag linear both; animation-timeline: --hero; animation-range: exit 0% exit 100%; }
+    /* Hills sink at different rates as the hero scrolls away (farther = slower).
+       The front hill stays put so it keeps meeting the next section. The idle
+       drift keeps running alongside, since the two animate different properties. */
+    .hill-back, .hill-mid {
+      animation: hill-drift var(--drift) ease-in-out 1 forwards, hill-sink linear both;
+      animation-timeline: auto, --hero;
+      animation-range: normal, exit 0% exit 100%;
+    }
+    .hill-back { --drift: 5s; --sink: 44px; }
+    .hill-mid { --drift: 4s; --sink: 22px; }
+    .num-pop { animation: num-pop linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .card-lift, .nudge { transition: none; }
+  .btn.btn-primary:hover, .btn-secondary:hover, .card-lift:hover, .card-lift:focus-within,
+  .card-lift:hover .nudge, .card-lift:focus-within .nudge { translate: none; }
+}
+
+/* ---- Accessibility ---- */
+
+/* Visible keyboard focus everywhere: a 3px outline well above 3:1 against the
+   surface it sits on (WCAG 2.4.7, 2.4.11, 2.4.13). */
+:focus-visible { outline: 3px solid #023451; outline-offset: 3px; }
+:is(header, footer, .dark-section) :focus-visible { outline-color: #fff; }
+@media (prefers-color-scheme: dark) {
+  :focus-visible { outline-color: #fff; }
+}
+
+/* Scrollable code blocks are keyboard focusable, so show when one has focus. */
+pre code:focus-visible { outline-offset: -3px; }
+
+/* Larger touch targets in the header and footer nav (WCAG 2.5.5, 44px). */
+footer nav a, footer a.social-link { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+header nav a, header nav summary { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Reflow at 320px (WCAG 1.4.10): long words, links, and inline code wrap instead of
+   pushing the page sideways. Code blocks keep scrolling inside their own box. */
+main :is(p, li, a, td, th, h1, h2, h3, h4, figcaption), main :not(pre) > code { overflow-wrap: anywhere; }
+pre:not(:has(> code)) { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+main iframe { max-width: 100%; }
+
+/* 44px tap targets for stand-alone links inside linked cards (WCAG 2.5.5). */
+.card-lift a { display: inline-flex; align-items: center; min-height: 44px; }

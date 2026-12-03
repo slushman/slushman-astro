@@ -21,18 +21,22 @@ module.exports = {
     fontSize: settingsFontSizes,
     maxWidth: {
       ...defaultTheme.maxWidth,
-      prose: "68ch",
+      prose: "80ch",
       screen: "100vw",
     },
     screens: settingsScreens,
     extend: {
       colors: {
         lightblue: "#90C8E8",
-        medblue: "#03649C",
+        medblue: "#02557f",
         brightblue: "#41b7fb",
         darkblue: "#023451",
         offwhite: "#EEF8FF",
-        linkblue: "#0374b5",
+        linkblue: "#02557f",
+        // The one warm accent. Use it only for the main call-to-action buttons.
+        // White text on this red has about 7.5:1 contrast, which passes WCAG AAA.
+        accent: "#a81818",
+        accenthover: "#8f1717",
         lightgray: "#BEC8CF",
         medgray: "#606569",
       },
