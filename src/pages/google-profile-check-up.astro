@@ -1,0 +1,506 @@
+---
+/**
+ * Free Google Business Profile check-up.
+ *
+ * A visitor picks their business, the Pages Functions in functions/api/checkup/ pull the public
+ * profile from Google and score it (rules in src/lib/checkup.ts), and this page shows what's missing.
+ * The form under the results sends the visitor and their results to Go High Level.
+ *
+ * Blog posts and other pages can link here with ?source=post-slug so GHL knows where the lead came from.
+ * A link with ?place={Google place ID} runs the check-up straight away, which is handy for outreach.
+ */
+import BaseLayout from 'layout:BaseLayout';
+import SectionHeading from 'component:SectionHeading';
+import Faqs from 'component:Faqs';
+import WaveEdge from 'component:WaveEdge';
+import { SiteMeta } from '../siteMeta';
+import { entryOffer, entryOfferUrl, type Faq } from '../data/offers';
+import { CANT_CHECK } from '../lib/checkup';
+import { faqSchema, pageSchema } from '../data/schema';
+
+const title = 'Free Google Business Profile Check-Up | Slushman Digital';
+const description =
+  'See what your Google Business Profile is missing in about 30 seconds. Free, no login, built for Wentzville-area businesses.';
+const permalink = `${SiteMeta.url}/google-profile-check-up/`;
+
+const faqs: Faq[] = [
+  {
+    q: 'Is this really free?',
+    a: 'Yes. No login, no credit card, and you see your results right away. If you want help fixing what it finds, that part costs money, and you can decide later.',
+  },
+  {
+    q: 'Where does the data come from?',
+    a: 'Google Maps. The check-up reads the same public information anyone sees when they look you up, like your reviews, rating, photos, hours, website, phone number, and category.',
+  },
+  {
+    q: 'Why can’t it check my business description or posts?',
+    a: 'Google doesn’t share those with outside tools. They still matter, so if you ask me to look at your profile, I check those parts myself.',
+  },
+  {
+    q: 'Who are the “similar businesses nearby”?',
+    a: 'Up to five of the most popular businesses in the same Google category within about 10 miles of you. They’re the ones a customer is most likely to compare you to.',
+  },
+  {
+    q: 'Do you save my results?',
+    a: 'Only if you fill out the form under your results. Then I keep your contact info and your check-up so I can follow up. I never sell it or add you to a list you didn’t ask for.',
+  },
+  {
+    q: 'My business isn’t in the search results. Now what?',
+    a: 'That usually means you don’t have a Google Business Profile yet, or Google hasn’t verified it. That’s the first thing to fix, and it’s exactly what the Local Visibility Plan starts with.',
+    link: { href: entryOfferUrl, label: `See the ${entryOffer.name}` },
+  },
+];
+
+const schema = [
+  ...pageSchema({
+    url: permalink,
+    name: title,
+    description,
+    crumbs: [
+      { name: 'Home', url: `${SiteMeta.url}/` },
+      { name: 'Google profile check-up', url: permalink },
+    ],
+  }),
+  faqSchema(faqs, permalink),
+];
+---
+<BaseLayout description={description} permalink={permalink} schema={schema} title={title}>
+  <!-- 1. The search -->
+  <section class="dark-section relative mb-0 pb-28" id="content">
+    <SectionHeading level="h1" eyebrow="Free, about 30 seconds" title="Is your Google profile costing you customers?">
+      <p class="text-xl max-w-prose mb-0">
+        When someone nearby searches for what you do, Google shows them a map with three businesses on it. Find your business below and see what's keeping you off that map, and what to fix first.
+      </p>
+    </SectionHeading>
+
+    <form class="max-w-2xl" data-checkup-form novalidate>
+      <label class="block mb-2 font-semibold" for="checkup-search">Your business name</label>
+      <div class="relative">
+        <input
+          aria-autocomplete="list"
+          aria-controls="checkup-options"
+          aria-describedby="checkup-search-hint"
+          aria-expanded="false"
+          autocomplete="off"
+          class="w-full rounded-md border-2 border-lightblue bg-white px-4 py-3 text-lg text-darkblue placeholder:text-darkblue/60 focus:outline-none focus:ring-4 focus:ring-brightblue"
+          id="checkup-search"
+          placeholder="e.g. Joe's Pizza, Wentzville"
+          role="combobox"
+          type="text"
+        />
+        <ul
+          aria-label="Matching businesses"
+          class="absolute left-0 right-0 top-full z-40 mt-1 hidden max-h-80 overflow-auto rounded-md bg-white text-darkblue shadow-lg list-reset"
+          id="checkup-options"
+          role="listbox"
+        ></ul>
+      </div>
+      <p class="mt-2 mb-0 text-base text-lightblue" id="checkup-search-hint">Start typing, then pick your business from the list. Adding your town helps.</p>
+    </form>
+    <p aria-live="polite" class="mt-6 mb-0 max-w-prose text-lg" data-checkup-status role="status"></p>
+    <svg aria-hidden="true" class="absolute bottom-0 left-0 block w-full h-8 md:h-14 fill-offwhite dark:fill-darkblue" focusable="false" preserveAspectRatio="none" viewBox="0 0 1440 100">
+      <path d="M0,60 C360,100 720,20 1080,55 C1260,72 1380,60 1440,50 L1440,100 L0,100 Z" />
+    </svg>
+  </section>
+
+  <!-- 2. The results, filled in by the script below -->
+  <section class="light-section hidden" data-checkup-results>
+    <div class="grid gap-6 md:grid-cols-[auto_1fr] md:items-center mb-10">
+      <div class="flex h-36 w-36 flex-col items-center justify-center rounded-full border-8 border-medblue bg-white dark:border-brightblue dark:bg-medblue">
+        <span class="font-merri text-4xl font-bold leading-none" data-field="score"></span>
+        <span class="text-base">out of 100</span>
+      </div>
+      <div>
+        <p class="eyebrow mb-1">Check-up for</p>
+        <h2 class="mt-0 mb-1 focus:outline-none" data-field="name" tabindex="-1"></h2>
+        <p class="mb-3 text-base" data-field="address"></p>
+        <p class="mb-0 text-xl font-semibold" data-field="headline"></p>
+      </div>
+    </div>
+
+    <div class="mb-10 hidden" data-competitors>
+      <h3 class="mt-0">Your reviews next to the competition</h3>
+      <p class="max-w-prose">Before they call anyone, people compare. These are the most popular businesses in your category nearby, by number of Google reviews.</p>
+      <ul class="list-reset grid gap-3 max-w-2xl" data-competitor-list></ul>
+    </div>
+
+    <div class="grid gap-10 lg:grid-cols-2 mb-10">
+      <div>
+        <h3 class="mt-0">Reviews</h3>
+        <ul class="list-reset grid gap-3" data-check-list="reviews"></ul>
+      </div>
+      <div>
+        <h3 class="mt-0">Your profile</h3>
+        <ul class="list-reset grid gap-3" data-check-list="profile"></ul>
+      </div>
+    </div>
+
+    <div class="rounded-lg border-2 border-dashed border-medblue/60 p-6 mb-10 dark:border-lightblue/50">
+      <h3 class="mt-0">What I can't check from here</h3>
+      <p class="max-w-prose">Google keeps some parts of your profile private to outside tools. They still affect where you show up, so I check them by hand when you ask me to.</p>
+      <ul class="check-list x-list mb-0">
+        {CANT_CHECK.map((item) => <li><strong>{item.label}.</strong> {item.why}</li>)}
+      </ul>
+    </div>
+
+    <p class="text-base mb-0">Business details from Google Maps. Checked <span data-field="checkedAt"></span>. <a data-field="mapsUrl" href="#" rel="noopener" target="_blank">See your profile on Google Maps</a></p>
+  </section>
+
+  <!-- 3. The call to action, shown with the results -->
+  <section class="blue-section relative overflow-hidden mb-0 pt-12 pb-28 hidden" data-checkup-cta>
+    <div class="grid gap-8 lg:grid-cols-2">
+      <div>
+        <p class="eyebrow">Want me to fix it?</p>
+        <h2 class="mt-0">More reviews, without you having to ask</h2>
+        <p class="max-w-prose">
+          You already know reviews matter. The trouble is that asking for them is the first thing to slip when you're busy doing the actual work. The <a class="font-semibold" href={entryOfferUrl}>{entryOffer.name}</a> handles it for you: I tune up your profile, ask your past customers for reviews right away, and keep new requests going out after every job.
+        </p>
+        <ul class="check-list mb-6">
+          <li>New reviews usually start in the first week</li>
+          <li>A reply to every review, good or otherwise</li>
+          <li>A monthly report of the calls and clicks it brings in</li>
+        </ul>
+        <p class="mb-2"><span class="price">{entryOffer.fromPrice}</span> plus {entryOffer.upfrontPrice} upfront, or {entryOffer.annualPrice} for the year.</p>
+        <p class="mb-0"><a class="font-semibold" href={entryOfferUrl}>See everything that's included <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+
+      <div class="card">
+        <h3 class="mt-0">Get your plan</h3>
+        <p>Tell me where to send it. I'll look over the parts the check-up can't see and email you a short, plain list of what to fix first. Free, and no sales call unless you want one.</p>
+        <form class="grid gap-4" data-lead-form novalidate>
+          <div>
+            <label class="block mb-1 font-semibold" for="lead-name">Name</label>
+            <input autocomplete="name" class="w-full rounded-md border-2 border-medblue bg-white px-3 py-2 text-darkblue focus:outline-none focus:ring-4 focus:ring-brightblue" id="lead-name" name="name" required type="text" />
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="lead-email">Email</label>
+            <input autocomplete="email" class="w-full rounded-md border-2 border-medblue bg-white px-3 py-2 text-darkblue focus:outline-none focus:ring-4 focus:ring-brightblue" id="lead-email" name="email" required type="email" />
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="lead-phone">Phone <span class="font-normal">(optional)</span></label>
+            <input autocomplete="tel" class="w-full rounded-md border-2 border-medblue bg-white px-3 py-2 text-darkblue focus:outline-none focus:ring-4 focus:ring-brightblue" id="lead-phone" name="phone" type="tel" />
+          </div>
+          <div>
+            <label class="block mb-1 font-semibold" for="lead-message">Anything I should know? <span class="font-normal">(optional)</span></label>
+            <textarea class="w-full rounded-md border-2 border-medblue bg-white px-3 py-2 text-darkblue focus:outline-none focus:ring-4 focus:ring-brightblue" id="lead-message" name="message" rows="3"></textarea>
+          </div>
+          <!-- Hidden from people, tempting to bots. -->
+          <div aria-hidden="true" class="absolute -left-[9999px]">
+            <label for="lead-website">Leave this empty</label>
+            <input autocomplete="off" id="lead-website" name="website" tabindex="-1" type="text" />
+          </div>
+          <p class="mb-0"><button class="btn btn-primary text-lg" type="submit">Send me my plan</button></p>
+          <p aria-live="polite" class="mb-0 font-semibold" data-lead-status role="status"></p>
+        </form>
+      </div>
+    </div>
+    <WaveEdge />
+  </section>
+
+  <!-- 4. Questions -->
+  <section class="light-section pt-6">
+    <SectionHeading title="Questions" />
+    <Faqs faqs={faqs} />
+  </section>
+</BaseLayout>
+
+<!-- Row templates. Classes live here so Tailwind sees them. -->
+<template id="check-row">
+  <li class="card flex gap-4">
+    <span class="mt-1 shrink-0 self-start whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold" data-field="badge"></span>
+    <div>
+      <p class="mb-1 font-semibold" data-field="label"></p>
+      <p class="mb-1" data-field="finding"></p>
+      <p class="mb-0 text-base" data-field="fix"></p>
+    </div>
+  </li>
+</template>
+<template id="competitor-row">
+  <li>
+    <div class="flex justify-between gap-4 text-base"><span data-field="name"></span><span class="font-semibold" data-field="count"></span></div>
+    <div class="h-3 rounded-full bg-lightgray/50"><div class="h-3 rounded-full" data-field="bar"></div></div>
+  </li>
+</template>
+
+<script>
+  import type { CheckStatus, CheckupResult } from '../lib/checkup';
+  import { SiteMeta } from '../siteMeta';
+
+  const BADGES: Record<CheckStatus, { text: string; classes: string[] }> = {
+    good: { text: 'Looks good', classes: ['bg-lightblue', 'text-darkblue'] },
+    okay: { text: 'Could be better', classes: ['bg-offwhite', 'text-darkblue', 'border-2', 'border-medblue'] },
+    missing: { text: 'Fix this', classes: ['bg-accent', 'text-white'] },
+  };
+
+  const input = document.querySelector<HTMLInputElement>('#checkup-search')!;
+  const listbox = document.querySelector<HTMLUListElement>('#checkup-options')!;
+  const status = document.querySelector<HTMLElement>('[data-checkup-status]')!;
+  const results = document.querySelector<HTMLElement>('[data-checkup-results]')!;
+  const cta = document.querySelector<HTMLElement>('[data-checkup-cta]')!;
+  const leadForm = document.querySelector<HTMLFormElement>('[data-lead-form]')!;
+  const leadStatus = document.querySelector<HTMLElement>('[data-lead-status]')!;
+
+  const params = new URLSearchParams(location.search);
+  const source = params.get('source') || params.get('utm_source') || (document.referrer ? new URL(document.referrer).pathname : '') || 'direct';
+
+  let sessionToken = crypto.randomUUID();
+  let suggestions: { placeId: string; name: string; detail: string }[] = [];
+  let active = -1;
+  let timer: number | undefined;
+  let lastQuery = '';
+  let current: CheckupResult | null = null;
+
+  const field = (root: ParentNode, name: string) => root.querySelector<HTMLElement>(`[data-field="${name}"]`)!;
+
+  function closeList() {
+    listbox.classList.add('hidden');
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+    active = -1;
+  }
+
+  function renderOptions() {
+    listbox.replaceChildren();
+    suggestions.forEach((s, i) => {
+      const li = document.createElement('li');
+      li.id = `checkup-option-${i}`;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', String(i === active));
+      li.className = `cursor-pointer px-4 py-3 border-b border-lightgray/60 last:border-0 ${i === active ? 'bg-lightblue' : 'hover:bg-offwhite'}`;
+      const name = document.createElement('span');
+      name.className = 'block font-semibold';
+      name.textContent = s.name;
+      const detail = document.createElement('span');
+      detail.className = 'block text-base';
+      detail.textContent = s.detail;
+      li.append(name, detail);
+      // mousedown, not click, so it fires before the input loses focus.
+      li.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        choose(i);
+      });
+      listbox.append(li);
+    });
+    const open = suggestions.length > 0;
+    listbox.classList.toggle('hidden', !open);
+    input.setAttribute('aria-expanded', String(open));
+    if (active >= 0) input.setAttribute('aria-activedescendant', `checkup-option-${active}`);
+    else input.removeAttribute('aria-activedescendant');
+  }
+
+  async function search(query: string) {
+    lastQuery = query;
+    try {
+      const res = await fetch('/api/checkup/search', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ input: query, sessionToken }),
+      });
+      const data = await res.json();
+      if (query !== lastQuery) return; // A newer search already went out.
+      if (!res.ok) {
+        status.textContent = data.error ?? 'Search is not working right now.';
+        return;
+      }
+      suggestions = data.suggestions ?? [];
+      active = -1;
+      renderOptions();
+      status.textContent = suggestions.length ? '' : 'No businesses match that yet. Try adding your town, or check the spelling.';
+    } catch {
+      status.textContent = 'Search is not working right now. Check your connection and try again.';
+    }
+  }
+
+  function choose(i: number) {
+    const pick = suggestions[i];
+    if (!pick) return;
+    input.value = pick.name;
+    closeList();
+    runCheckup(pick.placeId, sessionToken);
+    // A session ends with the details lookup, so the next search starts a new one.
+    sessionToken = crypto.randomUUID();
+  }
+
+  input.addEventListener('input', () => {
+    window.clearTimeout(timer);
+    const query = input.value.trim();
+    if (query.length < 3) {
+      suggestions = [];
+      closeList();
+      return;
+    }
+    timer = window.setTimeout(() => search(query), 250);
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' && suggestions.length) {
+      e.preventDefault();
+      active = (active + 1) % suggestions.length;
+      renderOptions();
+    } else if (e.key === 'ArrowUp' && suggestions.length) {
+      e.preventDefault();
+      active = active <= 0 ? suggestions.length - 1 : active - 1;
+      renderOptions();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      choose(active >= 0 ? active : 0);
+    } else if (e.key === 'Escape') {
+      closeList();
+    }
+  });
+  input.addEventListener('blur', () => window.setTimeout(closeList, 100));
+  document.querySelector('[data-checkup-form]')!.addEventListener('submit', (e) => e.preventDefault());
+
+  async function runCheckup(placeId: string, session?: string) {
+    status.textContent = 'Checking your profile. This takes a few seconds…';
+    const url = new URL('/api/checkup/details', location.origin);
+    url.searchParams.set('place', placeId);
+    if (session) url.searchParams.set('session', session);
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!res.ok) {
+        status.textContent = data.error ?? 'Something went wrong. Try again in a minute.';
+        return;
+      }
+      current = data as CheckupResult;
+      renderResults(current);
+      status.textContent = `Done. ${current.business.name} scored ${current.score} out of 100.`;
+      const share = new URL(location.href);
+      share.searchParams.set('place', placeId);
+      history.replaceState(null, '', share);
+    } catch {
+      status.textContent = 'Something went wrong. Check your connection and try again.';
+    }
+  }
+
+  function renderResults(r: CheckupResult) {
+    field(results, 'score').textContent = String(r.score);
+    field(results, 'name').textContent = r.business.name;
+    field(results, 'address').textContent = [r.business.category, r.business.address].filter(Boolean).join(' · ');
+    field(results, 'headline').textContent =
+      r.business.status && r.business.status !== 'OPERATIONAL'
+        ? 'Google shows this business as closed. If that is wrong, fix it before anything else.'
+        : r.headline;
+    field(results, 'checkedAt').textContent = new Date(r.checkedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    const maps = field(results, 'mapsUrl') as HTMLAnchorElement;
+    if (r.business.mapsUrl) {
+      maps.href = r.business.mapsUrl;
+      maps.hidden = false;
+    } else maps.hidden = true;
+
+    // Worst first, so the to-do list reads top down.
+    const order: Record<CheckStatus, number> = { missing: 0, okay: 1, good: 2 };
+    const rowTemplate = document.querySelector<HTMLTemplateElement>('#check-row')!;
+    for (const group of ['reviews', 'profile'] as const) {
+      const list = results.querySelector<HTMLElement>(`[data-check-list="${group}"]`)!;
+      list.replaceChildren(
+        ...r.checks
+          .filter((c) => c.group === group)
+          .sort((a, b) => order[a.status] - order[b.status])
+          .map((c) => {
+            const row = rowTemplate.content.firstElementChild!.cloneNode(true) as HTMLElement;
+            const badge = field(row, 'badge');
+            badge.textContent = BADGES[c.status].text;
+            badge.classList.add(...BADGES[c.status].classes);
+            field(row, 'label').textContent = c.label;
+            field(row, 'finding').textContent = c.finding;
+            const fix = field(row, 'fix');
+            fix.textContent = c.fix;
+            fix.hidden = !c.fix;
+            return row;
+          }),
+      );
+    }
+
+    const comp = results.querySelector<HTMLElement>('[data-competitors]')!;
+    const compList = results.querySelector<HTMLElement>('[data-competitor-list]')!;
+    if (r.competitors.length >= 2) {
+      const rows = [{ name: `${r.business.name} (you)`, reviewCount: r.business.reviewCount, you: true }, ...r.competitors.map((c) => ({ ...c, you: false }))].sort(
+        (a, b) => b.reviewCount - a.reviewCount,
+      );
+      const max = Math.max(1, ...rows.map((x) => x.reviewCount));
+      const compTemplate = document.querySelector<HTMLTemplateElement>('#competitor-row')!;
+      compList.replaceChildren(
+        ...rows.map((x) => {
+          const row = compTemplate.content.firstElementChild!.cloneNode(true) as HTMLElement;
+          field(row, 'name').textContent = x.name;
+          if (x.you) field(row, 'name').classList.add('font-semibold');
+          field(row, 'count').textContent = `${x.reviewCount.toLocaleString('en-US')} reviews`;
+          const bar = field(row, 'bar');
+          bar.style.width = `${Math.max(2, (x.reviewCount / max) * 100)}%`;
+          bar.classList.add(...(x.you ? ['bg-accent'] : ['bg-medblue', 'dark:bg-brightblue']));
+          return row;
+        }),
+      );
+      comp.classList.remove('hidden');
+    } else comp.classList.add('hidden');
+
+    results.classList.remove('hidden');
+    cta.classList.remove('hidden');
+    field(results, 'name').focus();
+    results.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  function mailtoFallback(name: string) {
+    const r = current;
+    const gaps = r ? r.checks.filter((c) => c.status !== 'good').map((c) => `- ${c.label}: ${c.finding}`).join('\n') : '';
+    const body = `Hi Chris,\n\nI ran the Google profile check-up and would like the plan.\n\nName: ${name}\nBusiness: ${r?.business.name ?? ''}\nScore: ${r?.score ?? ''}/100\n\n${gaps}\n\nMaps link: ${r?.business.mapsUrl ?? ''}`;
+    return `mailto:${SiteMeta.email}?subject=${encodeURIComponent('Google profile check-up')}&body=${encodeURIComponent(body)}`;
+  }
+
+  leadForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = new FormData(leadForm);
+    const name = String(form.get('name') ?? '').trim();
+    const email = String(form.get('email') ?? '').trim();
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      leadStatus.textContent = 'Add your name and a working email so I can send it over.';
+      (leadForm.elements.namedItem(name ? 'email' : 'name') as HTMLElement | null)?.focus();
+      return;
+    }
+    const button = leadForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    button.disabled = true;
+    leadStatus.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/checkup/lead', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          phone: form.get('phone'),
+          message: form.get('message'),
+          website: form.get('website'),
+          businessName: current?.business.name,
+          placeId: current?.business.placeId,
+          mapsUrl: current?.business.mapsUrl,
+          score: current?.score,
+          grade: current?.grade,
+          gaps: current?.checks.filter((c) => c.status !== 'good').map((c) => `${c.label}: ${c.finding}`),
+          source,
+          page: location.href,
+        }),
+      });
+      if (res.ok) {
+        leadForm.reset();
+        leadStatus.textContent = `Got it, ${name.split(/\s+/)[0]}. I'll email you within one business day.`;
+        return;
+      }
+      // If the form can't reach GHL, fall back to email so the lead isn't lost.
+      leadStatus.replaceChildren('The form is having a moment. ');
+      const a = document.createElement('a');
+      a.href = mailtoFallback(name);
+      a.textContent = 'Email me your results instead';
+      leadStatus.append(a, '.');
+    } catch {
+      leadStatus.textContent = 'That did not go through. Check your connection and try again.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  // A shared link like /google-profile-check-up/?place=... runs right away.
+  const preset = params.get('place');
+  if (preset && /^[A-Za-z0-9_-]{10,300}$/.test(preset)) runCheckup(preset);
+</script>
