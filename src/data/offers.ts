@@ -352,3 +352,10 @@ export const entryCta = {
   // TODO(Chris): point this at the GHL sign-up form once one exists.
   href: `mailto:${SiteMeta.email}?subject=${encodeURIComponent('Get started: Local Visibility Plan')}&body=${encodeURIComponent("Hi Chris,\n\nI'd like to get started with the Local Visibility Plan.\n\nMy business: \nMy Google Business Profile link (if I have one): \nBest way to reach me: ")}`,
 };
+
+/** The free Google Business Profile check-up. Blog posts can add ?source={slug} so GHL knows where a lead came from. */
+export const checkupUrl = '/google-profile-check-up/';
+export const checkupCta = {
+  label: 'Check your Google profile free',
+  href: checkupUrl,
+};
