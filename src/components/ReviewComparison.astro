@@ -1,0 +1,117 @@
+---
+/**
+ * Side-by-side comparison of doing review work yourself vs. having it handled.
+ * Used in the "Get on Google Maps" post. Rows line up across the two columns
+ * on wide screens and stack (DIY first, then the plan) on phones.
+ */
+interface Row {
+  task: string;
+  diy: string;
+  plan: string;
+}
+
+const rows: Row[] = [
+  {
+    task: 'Asking past customers',
+    diy: 'Find the list, write the message, send it, follow up twice.',
+    plan: 'I send the requests and follow-ups for you, right away.',
+  },
+  {
+    task: 'Asking after every job',
+    diy: 'You remember. Every job, every week, busy months included.',
+    plan: 'Goes out automatically, with a reminder for anyone who forgets.',
+  },
+  {
+    task: 'Replying to reviews',
+    diy: 'You write every reply, including the grumpy ones.',
+    plan: 'I reply to every review, good or otherwise.',
+  },
+  {
+    task: 'Staying inside Google’s rules',
+    diy: 'You keep up with them.',
+    plan: 'Built in. Real customers only, no incentives.',
+  },
+  {
+    task: 'Knowing if it’s working',
+    diy: 'You check when you think of it.',
+    plan: 'A monthly report of calls, direction requests, website clicks, and new reviews.',
+  },
+];
+
+const last = rows.length - 1;
+---
+
+<figure class="not-prose my-10" aria-labelledby="review-compare-title">
+  <figcaption id="review-compare-title" class="sr-only">
+    Doing review work yourself compared with the Local Visibility Plan
+  </figcaption>
+  <div class="grid grid-cols-1 md:grid-cols-2 md:gap-x-6">
+    <!-- Column headers -->
+    <div style="order:1" class="rc-diy rounded-t-xl bg-offwhite px-8 pt-8 pb-5 md:px-10 md:pt-10">
+      <p class="rc-label m-0 font-nunito text-sm font-bold uppercase tracking-wider text-medgray">Doing it yourself</p>
+      <p class="m-0 mt-1 font-merri text-xl text-darkblue">Your to-do list, forever</p>
+    </div>
+    <div style={`--mobile-order:${rows.length + 2};--wide-order:1`} class="rc-plan review-plan-cell review-plan-head rounded-t-xl bg-darkblue px-8 pt-8 pb-5 md:px-10 md:pt-10">
+      <p class="rc-eyebrow m-0 font-nunito text-sm font-bold uppercase tracking-wider text-brightblue">Local Visibility Plan</p>
+      <p class="m-0 mt-1 font-merri text-xl text-white">Handled while you work</p>
+    </div>
+
+    {rows.map((row, i) => (
+      <>
+        <div
+          class:list={[
+            'rc-diy bg-offwhite px-8 py-5 md:px-10',
+            i === last && 'rounded-b-xl pb-8 md:pb-10',
+          ]}
+          style={`order:${i + 2}`}
+        >
+          <p class="rc-label m-0 font-nunito text-xs font-bold uppercase tracking-wider text-medgray">{row.task}</p>
+          <p class="rc-row m-0 mt-1 flex gap-3 text-base text-darkblue">
+            <svg aria-hidden="true" class="rc-icon" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="#606569" stroke-width="2" /></svg>
+            <span>{row.diy}</span>
+          </p>
+        </div>
+        <div
+          class:list={[
+            'rc-plan bg-darkblue px-8 py-5 md:px-10 review-plan-cell',
+            i === last && 'rounded-b-xl pb-8 md:pb-10',
+          ]}
+          style={`--mobile-order:${rows.length + 3 + i};--wide-order:${i + 2}`}
+        >
+          <p class="rc-label m-0 font-nunito text-xs font-bold uppercase tracking-wider text-lightblue">{row.task}</p>
+          <p class="rc-row m-0 mt-1 flex gap-3 text-base text-white">
+            <svg aria-hidden="true" class="rc-icon" width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#41b7fb" /><path d="M5.5 10.5l3 3 6-6.5" stroke="#023451" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span>{row.plan}</span>
+          </p>
+        </div>
+      </>
+    ))}
+  </div>
+</figure>
+
+<style>
+  /* Explicit colors so site-wide text and dark-mode styles can't override them.
+     Contrast: #023451 and #4a5054 on #EEF8FF, white and #90C8E8 on #023451 all pass WCAG AA. */
+  /* White card on the light page, so it reads as a card without a border. */
+  .rc-diy { background-color: #ffffff; }
+  .rc-row { display: flex; gap: 0.75rem; align-items: flex-start; }
+  .rc-icon { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 0.3em; border: 0; }
+  .rc-diy p { color: #023451; }
+  .rc-diy .rc-label { color: #4a5054; }
+  .rc-plan p { color: #ffffff; }
+  .rc-plan .rc-label { color: #90C8E8; }
+  .rc-plan .rc-eyebrow { color: #41b7fb; }
+  /* On the site's dark background, outline the dark card so it doesn't blend in. */
+  @media (prefers-color-scheme: dark) {
+    .rc-diy { background-color: #EEF8FF; }
+    .rc-plan { box-shadow: inset 1px 0 0 #90C8E8, inset -1px 0 0 #90C8E8; }
+    .review-plan-head { box-shadow: inset 1px 0 0 #90C8E8, inset -1px 0 0 #90C8E8, inset 0 1px 0 #90C8E8; }
+    .rc-plan.rounded-b-xl { box-shadow: inset 1px 0 0 #90C8E8, inset -1px 0 0 #90C8E8, inset 0 -1px 0 #90C8E8; }
+  }
+  .review-plan-cell { order: var(--mobile-order); }
+  .review-plan-head { margin-top: 2rem; }
+  @media (min-width: 768px) {
+    .review-plan-cell { order: var(--wide-order); }
+    .review-plan-head { margin-top: 0; }
+  }
+</style>
