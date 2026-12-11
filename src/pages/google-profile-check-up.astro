@@ -114,7 +114,8 @@ const schema = [
         <p class="eyebrow mb-1">Check-up for</p>
         <h2 class="mt-0 mb-1 focus:outline-none" data-field="name" tabindex="-1"></h2>
         <p class="mb-3 text-base" data-field="address"></p>
-        <p class="mb-0 text-xl font-semibold" data-field="headline"></p>
+        <p class="mb-4 text-xl font-semibold" data-field="headline"></p>
+        <button class="btn btn-secondary" data-checkup-reset type="button">Check another business</button>
       </div>
     </div>
 
@@ -498,6 +499,23 @@ const schema = [
     } finally {
       button.disabled = false;
     }
+  });
+
+  // Clear the results and go back to the search box for another business.
+  document.querySelector('[data-checkup-reset]')!.addEventListener('click', () => {
+    current = null;
+    results.classList.add('hidden');
+    cta.classList.add('hidden');
+    leadStatus.textContent = '';
+    status.textContent = '';
+    input.value = '';
+    suggestions = [];
+    closeList();
+    const clean = new URL(location.href);
+    clean.searchParams.delete('place');
+    history.replaceState(null, '', clean);
+    input.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    input.focus({ preventScroll: true });
   });
 
   // A shared link like /google-profile-check-up/?place=... runs right away.
