@@ -29,3 +29,6 @@ pnpm-debug.log*
 
 # plan execution scratch
 .superpowers/
+# Cloudflare Wrangler local state and local secrets
+.wrangler/
+.dev.vars*
