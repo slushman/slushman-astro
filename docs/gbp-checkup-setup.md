@@ -13,7 +13,7 @@ The free check-up lives at `/google-profile-check-up/`. The page is static; thre
 3. Credentials > Create credentials > API key. Under API restrictions, restrict it to **Places API (New)**. Leave application restrictions as "None": the key is only used server-side by Cloudflare, so referrer restrictions would block it.
 4. APIs & Services > Places API (New) > Quotas: set a daily cap so a bot or a viral day can't run up a bill. Something like 200 requests/day for Place Details and Nearby Search is plenty to start.
 
-Cost, at Google's Dec 2026 prices: each check-up is one Place Details call (Enterprise + Atmosphere SKU, 1,000 free a month, then $25 per 1,000) and one Nearby Search call (Enterprise SKU, 1,000 free a month). Autocomplete suggestions are free because they use session tokens. So roughly the first 1,000 check-ups each month cost nothing.
+Cost, at Google's Dec 2026 prices: each check-up is one Place Details call (Enterprise + Atmosphere SKU, 1,000 free a month, then $25 per 1,000) and one Nearby Search call (Enterprise SKU, 1,000 free a month). Autocomplete suggestions are free because they use session tokens. When autocomplete finds nothing, or someone pastes a Google Maps link, the search falls back to Text Search (Pro SKU, 5,000 free a month). So roughly the first 1,000 check-ups each month cost nothing.
 
 ## 2. Cloudflare
 
@@ -36,6 +36,10 @@ Until the webhook is set, the form shows an "email me instead" link with the res
 
 - From a blog post: `/google-profile-check-up/?source=post-slug` (the source lands in GHL).
 - For outreach: `/google-profile-check-up/?place=GOOGLE_PLACE_ID` runs the check-up for that business as soon as the page opens. The page puts this link in the address bar after every check-up, so you can copy it from there.
+
+## Finding a business
+
+The search includes service-area businesses (no storefront), which Google leaves out unless asked. If a business still won't show up by name, paste its Google Maps link (Share button, or the address bar) into the search box.
 
 ## What it can't check
 

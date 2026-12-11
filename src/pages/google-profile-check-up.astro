@@ -95,7 +95,7 @@ const schema = [
           role="listbox"
         ></ul>
       </div>
-      <p class="mt-2 mb-0 text-base text-lightblue" id="checkup-search-hint">Start typing, then pick your business from the list. Adding your town helps.</p>
+      <p class="mt-2 mb-0 text-base text-lightblue" id="checkup-search-hint">Start typing, then pick your business from the list. Can't find it? Paste the link from Google Maps (the Share button) instead.</p>
     </form>
     <p aria-live="polite" class="mt-6 mb-0 max-w-prose text-lg" data-checkup-status role="status"></p>
     <svg aria-hidden="true" class="absolute bottom-0 left-0 block w-full h-8 md:h-14 fill-offwhite dark:fill-darkblue" focusable="false" preserveAspectRatio="none" viewBox="0 0 1440 100">
@@ -306,7 +306,7 @@ const schema = [
       suggestions = data.suggestions ?? [];
       active = -1;
       renderOptions();
-      status.textContent = suggestions.length ? '' : 'No businesses match that yet. Try adding your town, or check the spelling.';
+      status.textContent = suggestions.length ? '' : data.error ?? 'No businesses match that. Try adding your town, or paste your Google Maps link instead.';
     } catch {
       status.textContent = 'Search is not working right now. Check your connection and try again.';
     }
