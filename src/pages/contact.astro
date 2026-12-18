@@ -5,12 +5,31 @@ import { SiteMeta } from '../siteMeta';
 
 const permalink = `${SiteMeta.url}/contact/`;
 ---
-<BaseLayout description="Email Chris at Slushman Digital about getting more customers for your business." permalink={permalink} title="Contact | Slushman Digital">
+<BaseLayout description="Contact Chris at Slushman Digital about getting more customers for your business." permalink={permalink} title="Contact | Slushman Digital">
   <section class="dark-section" id="content">
     <SectionHeading level="h1" eyebrow="No pitch deck, no pressure" title="Tell me about your business">
-      <p class="text-xl max-w-prose">Send a short email. I read every one myself and reply within one business day with what I'd fix first.</p>
+      <p class="text-xl max-w-prose">Fill out the short form. I read every message myself and reply within one business day with what I'd fix first.</p>
     </SectionHeading>
-    <a class="btn btn-primary text-xl" href={`mailto:${SiteMeta.email}`}>{SiteMeta.email}</a>
+    <iframe
+      src="https://api.leadconnectorhq.com/widget/form/DkJEy5mwadZZzKVRRIep"
+      style="width:100%;height:745px;border:none;border-radius:8px"
+      id="inline-DkJEy5mwadZZzKVRRIep"
+      data-layout="{'id':'INLINE'}"
+      data-trigger-type="alwaysShow"
+      data-trigger-value=""
+      data-activation-type="alwaysActivated"
+      data-activation-value=""
+      data-deactivation-type="neverDeactivate"
+      data-deactivation-value=""
+      data-form-name="Website Contact Form"
+      data-height="745"
+      data-layout-iframe-id="inline-DkJEy5mwadZZzKVRRIep"
+      data-form-id="DkJEy5mwadZZzKVRRIep"
+      data-cookie-consent="true"
+      data-cookie-consent-provider="auto"
+      title="Website Contact Form"
+    ></iframe>
+    <script is:inline src="https://link.msgsndr.com/js/form_embed.js"></script>
   </section>
 
   <section class="light-section">

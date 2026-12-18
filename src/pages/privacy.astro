@@ -1,0 +1,88 @@
+---
+import BaseLayout from 'layout:BaseLayout';
+import SectionHeading from 'component:SectionHeading';
+import { SiteMeta } from '../siteMeta';
+import { pageSchema } from '../data/schema';
+
+const permalink = `${SiteMeta.url}/privacy/`;
+const description = 'What information Slushman Digital collects, how it is used, who it is shared with, and how text messages work.';
+const schema = pageSchema({
+  url: permalink,
+  name: 'Privacy policy | Slushman Digital',
+  description,
+  crumbs: [
+    { name: 'Home', url: `${SiteMeta.url}/` },
+    { name: 'Privacy policy', url: permalink },
+  ],
+});
+---
+<BaseLayout description={description} permalink={permalink} schema={schema} title="Privacy policy | Slushman Digital">
+  <section class="dark-section mb-0 pb-8" id="content">
+    <SectionHeading level="h1" eyebrow="Privacy policy" title="What I collect and what I do with it.">
+      <p class="text-xl max-w-prose mb-0">I collect only what I need to answer you and do the work you hire me for. I never sell your information, and I never share your phone number with anyone for their marketing.</p>
+    </SectionHeading>
+  </section>
+
+  <section class="light-section pt-8">
+    <div class="max-w-prose">
+      <p class="mt-0">This policy covers www.slushman.com, the contact form on it, text messages and emails from me, and the services I provide. "Slushman Digital," "I," and "me" mean Slushman Digital LLC, a Missouri company based in Wentzville, Missouri.</p>
+
+      <h2>What I collect</h2>
+      <ul class="check-list mb-6">
+        <li><strong>What you send me.</strong> When you fill out the contact form, email me, or text me, I get what you include: usually your name, email, phone number, business name, and your message.</li>
+        <li><strong>What you give me as a client.</strong> If you sign up for a service, I collect your billing contact details and the account access and information I need for the work, such as manager access to your Google Business Profile and a list of past customers to ask for reviews.</li>
+        <li><strong>Payment details.</strong> Payments go through a third-party payment processor. I never see or store your full card number.</li>
+        <li><strong>Site visit data.</strong> I use Google Analytics to see how people use this site. It uses cookies to record things like which pages you viewed, how long you stayed, the site you came from, your browser and device type, and your general location. I use these reports to improve the site, not to identify you.</li>
+      </ul>
+
+      <h2>How I use it</h2>
+      <ul class="check-list mb-6">
+        <li>To reply to you and answer your questions</li>
+        <li>To provide, bill for, and report on services you sign up for</li>
+        <li>To send you texts and emails you agreed to receive (see "Text messages" below)</li>
+        <li>To see which pages are useful and improve the site</li>
+        <li>To meet legal, tax, and accounting requirements</li>
+      </ul>
+
+      <h2>Who I share it with</h2>
+      <p>I do not sell or rent your information. I share it only with the service providers I use to run my business, and only so they can do that job for me:</p>
+      <ul class="check-list mb-6">
+        <li><strong>HighLevel (LeadConnector)</strong>, which runs the contact form, my customer records, and text and email messaging</li>
+        <li><strong>My payment processor</strong>, which handles card payments</li>
+        <li><strong>Google</strong>, which provides Google Analytics. You can read <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</li>
+        <li><strong>Cloudflare</strong>, which hosts this website</li>
+      </ul>
+      <p>I may also share information if the law requires it, or to protect my rights or someone's safety.</p>
+
+      <h2>Text messages</h2>
+      <p>If you give me your phone number and agree to receive texts, I use it only to text you about your inquiry and, if you become a client, about your account and services. You can reply STOP at any time to stop texts, or HELP for help. Message and data rates may apply. See the <a href="/terms/#text-messages">text message terms</a> for details.</p>
+      <p><strong>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.</strong> Text messaging opt-in data and consent are not shared with any third parties. The service providers listed above handle phone numbers only to deliver my own messages.</p>
+
+      <h2>Your clients' customers</h2>
+      <p>When I send review requests for a client, I use the customer names, emails, and phone numbers that client gives me. I use that information only to send that client's review requests and follow-ups, and never for my own marketing or for any other client. The client is responsible for having permission to contact their customers. Customers can opt out at any time by replying STOP or using the unsubscribe link, and I honor it right away.</p>
+
+      <h2>Cookies</h2>
+      <p>This site uses Google Analytics cookies to measure visits. The contact form, which is provided by HighLevel, may also set cookies to make the form work and to prevent spam. You can block or delete cookies in your browser settings, and you can opt out of Google Analytics on every site with <a href="https://tools.google.com/dlpage/gaoptout">Google's opt-out browser add-on</a>.</p>
+
+      <h2>How long I keep it</h2>
+      <p>I keep inquiry records as long as they are useful for following up, and client records for as long as you are a client plus however long tax and accounting rules require. When I no longer need information, I delete it.</p>
+
+      <h2>Your choices</h2>
+      <p>You can ask me to show you, correct, or delete the information I have about you. Email <a href={`mailto:${SiteMeta.email}`}>{SiteMeta.email}</a> and I will take care of it within 30 days. I may need to keep some records, such as invoices, when the law requires it.</p>
+
+      <h2>Security</h2>
+      <p>I use reputable service providers and keep access to your information limited to what the work needs. No system is perfectly secure, but I take reasonable steps to protect what you share with me.</p>
+
+      <h2>Children</h2>
+      <p>This site and my services are for businesses. I do not knowingly collect information from children under 13.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If I change this policy, I will update it here and change the date below. If a change is significant, I will tell clients by email.</p>
+
+      <h2>Questions</h2>
+      <p>Email me at <a href={`mailto:${SiteMeta.email}`}>{SiteMeta.email}</a>. I read every message myself.</p>
+
+      <p class="mb-0 text-base">Effective December 18, 2026.</p>
+    </div>
+  </section>
+</BaseLayout>

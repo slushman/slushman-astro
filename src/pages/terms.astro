@@ -1,0 +1,101 @@
+---
+import BaseLayout from 'layout:BaseLayout';
+import SectionHeading from 'component:SectionHeading';
+import { SiteMeta } from '../siteMeta';
+import { pageSchema } from '../data/schema';
+import { entryOffer, entryOfferUrl } from '../data/offers';
+
+const permalink = `${SiteMeta.url}/terms/`;
+const description = 'The terms for using the Slushman Digital website, signing up for the Local Visibility Plan, and receiving text messages.';
+const schema = pageSchema({
+  url: permalink,
+  name: 'Terms of service | Slushman Digital',
+  description,
+  crumbs: [
+    { name: 'Home', url: `${SiteMeta.url}/` },
+    { name: 'Terms of service', url: permalink },
+  ],
+});
+---
+<BaseLayout description={description} permalink={permalink} schema={schema} title="Terms of service | Slushman Digital">
+  <section class="dark-section mb-0 pb-8" id="content">
+    <SectionHeading level="h1" eyebrow="Terms of service" title="The ground rules, in plain words.">
+      <p class="text-xl max-w-prose mb-0">These terms cover using this website, signing up for the {entryOffer.name}, and getting text messages from me. Cancel any time, no long contract.</p>
+    </SectionHeading>
+  </section>
+
+  <section class="light-section pt-8">
+    <div class="max-w-prose">
+      <p class="mt-0">"Slushman Digital," "I," and "me" mean Slushman Digital LLC, a Missouri company. "You" means the person or business using this site or my services. By using this site, filling out the contact form, or paying for a service, you agree to these terms and to my <a href="/privacy/">privacy policy</a>.</p>
+
+      <h2>Using this website</h2>
+      <p>You are welcome to read, share, and link to anything on this site. The writing, design, and images are mine or used with permission, so please do not copy them wholesale or pass them off as your own. Blog posts and examples are general information, not advice for your specific situation.</p>
+
+      <h2>The {entryOffer.name}</h2>
+      <p>What the plan includes is listed on the <a href={entryOfferUrl}>{entryOffer.name} page</a>. If we agree in writing to something different, that written agreement wins.</p>
+
+      <h3>Prices and billing</h3>
+      <ul class="check-list mb-6">
+        <li><strong>Monthly:</strong> a one-time upfront fee of {entryOffer.upfrontPrice}, then {entryOffer.fromPrice}. You are charged the upfront fee and your first month when you sign up, and the monthly price on the same day each month after that.</li>
+        <li><strong>Annual:</strong> {entryOffer.annualPrice}, paid up front, with no upfront fee. It renews each year on your sign-up date unless you cancel.</li>
+        <li>Payments renew automatically using the payment method you give me, until you cancel.</li>
+        <li>If a payment fails, I will let you know. If it is not fixed within 14 days, I may pause the work until it is.</li>
+        <li>If I ever change the price, I will tell you by email at least 30 days before it applies to you.</li>
+      </ul>
+
+      <h3>Cancelling</h3>
+      <ul class="check-list mb-6">
+        <li>You can cancel any time by emailing <a href={`mailto:${SiteMeta.email}`}>{SiteMeta.email}</a>. There is no cancellation fee.</li>
+        <li>Cancel before your next billing date and you will not be charged again. The work continues through the end of the period you already paid for.</li>
+        <li><strong>No refunds.</strong> The upfront fee, monthly payments, and annual payments are not refunded, including for partial months or unused time.</li>
+        <li>I recommend giving the plan at least three months, because local search takes time to move, but you are never required to stay.</li>
+        <li>I can also end the service with 30 days' notice, or right away if these terms are broken. If I end it without cause, I will refund any time you paid for but did not get.</li>
+      </ul>
+
+      <h3>What I need from you</h3>
+      <ul class="check-list mb-6">
+        <li>Manager access to your Google Business Profile, and accurate information about your business</li>
+        <li>A list of your actual past customers to ask for reviews</li>
+        <li><strong>Permission to contact those customers.</strong> You confirm that every customer you give me did business with you and that you are allowed to contact them by text and email. You are responsible for that permission.</li>
+        <li>Timely answers when I need a decision or information from you</li>
+      </ul>
+
+      <h3>Reviews, honestly</h3>
+      <p>I ask only your real customers for reviews. I never write, buy, or filter reviews, and I never offer anything in exchange for one. You agree not to ask me to do any of those things, because they break Google's rules and can get your profile suspended.</p>
+
+      <h3>Your accounts stay yours</h3>
+      <p>Your Google Business Profile, reviews, customer list, and business information belong to you. You can remove my access at any time. When the service ends, I will stop all work and you should remove my manager access.</p>
+
+      <h3>No guaranteed results</h3>
+      <p>I do the work carefully, but Google decides rankings, and customers decide whether to leave reviews. I cannot promise a specific ranking, number of reviews, rating, or number of new customers.</p>
+
+      <h2 id="text-messages">Text messages</h2>
+      <p>When you give me your phone number and agree to receive texts, you are opting in to messages from Slushman Digital.</p>
+      <ul class="check-list mb-6">
+        <li><strong>What you will get:</strong> replies to your inquiry, scheduling messages, and, if you are a client, updates about your account and services.</li>
+        <li><strong>How often:</strong> message frequency varies based on our conversation.</li>
+        <li><strong>Cost:</strong> message and data rates may apply.</li>
+        <li><strong>To stop:</strong> reply STOP at any time. You will get one message confirming you are unsubscribed, and no more after that.</li>
+        <li><strong>For help:</strong> reply HELP, or email <a href={`mailto:${SiteMeta.email}`}>{SiteMeta.email}</a>.</li>
+        <li>Agreeing to texts is not required to buy anything from me.</li>
+        <li>Mobile carriers are not liable for delayed or undelivered messages.</li>
+      </ul>
+      <p>See the <a href="/privacy/">privacy policy</a> for how I handle your phone number. I never share it with anyone for their marketing.</p>
+
+      <h2>Limits on liability</h2>
+      <p>This site and my services are provided as they are. To the fullest extent the law allows, I am not liable for indirect or lost-profit damages, or for problems caused by Google, payment processors, or other services outside my control. My total liability for any claim is limited to what you paid me in the three months before the claim.</p>
+      <p>You agree to cover any claims against me that come from information you gave me, including a customer list you did not have permission to share, or from your use of my services in a way that breaks these terms or the law.</p>
+
+      <h2>The legal details</h2>
+      <p>These terms are governed by the laws of the State of Missouri. Any dispute will be handled in the courts of St. Charles County, Missouri. If one part of these terms cannot be enforced, the rest still applies.</p>
+
+      <h2>Changes to these terms</h2>
+      <p>If I change these terms, I will update them here and change the date below. If a change affects clients, I will email you before it applies.</p>
+
+      <h2>Questions</h2>
+      <p>Email me at <a href={`mailto:${SiteMeta.email}`}>{SiteMeta.email}</a>. I read every message myself.</p>
+
+      <p class="mb-0 text-base">Effective December 18, 2026.</p>
+    </div>
+  </section>
+</BaseLayout>

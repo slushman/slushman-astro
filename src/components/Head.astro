@@ -50,5 +50,11 @@ const { description, noindex, permalink, schema = [], title } = Astro.props;
   <!-- Analytics -->
   <!-- Apply a saved "pause the pin" choice before first paint so the rings never flash. -->
   <script is:inline>try{var d=document.documentElement;if(localStorage.getItem('pin')==='paused')d.dataset.pin='paused'}catch(e){}</script>
-  <script data-host="https://microanalytics.io" data-dnt="false" src="https://microanalytics.io/js/script.js" id="ZwSg9rf6GA" async defer></script>
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-7JC3E6E2S9"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7JC3E6E2S9');
+  </script>
 </head>

@@ -349,6 +349,6 @@ export const primaryCta = {
 /** The call to action on the Local Visibility Plan page. */
 export const entryCta = {
   label: 'Get started',
-  // TODO(Chris): point this at the GHL sign-up form once one exists.
-  href: `mailto:${SiteMeta.email}?subject=${encodeURIComponent('Get started: Local Visibility Plan')}&body=${encodeURIComponent("Hi Chris,\n\nI'd like to get started with the Local Visibility Plan.\n\nMy business: \nMy Google Business Profile link (if I have one): \nBest way to reach me: ")}`,
+  // GHL payment link for the Local Visibility Plan SaaS plan.
+  href: 'https://link.fastpaydirect.com/payment-link/6b2334da2904a980b8888df8',
 };
