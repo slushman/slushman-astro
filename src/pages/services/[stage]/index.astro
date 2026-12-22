@@ -5,7 +5,7 @@ import Faqs from 'component:Faqs';
 import OfferRow from 'component:OfferRow';
 import WaveEdge from 'component:WaveEdge';
 import { SiteMeta } from '../../../siteMeta';
-import { primaryCta, stages, type Stage } from '../../../data/offers';
+import { checkupCta, primaryCta, stages, type Stage } from '../../../data/offers';
 import { faqSchema, pageSchema } from '../../../data/schema';
 
 export function getStaticPaths() {
@@ -60,7 +60,10 @@ const schema = [
           </li>
         ))}
       </ul>
-      <a class="btn btn-primary" href={cta.href}>{cta.label}</a>
+      <div class="flex flex-wrap gap-4">
+        <a class="btn btn-primary" href={cta.href}>{cta.label}</a>
+        {stage.entryOffer && <a class="btn btn-secondary" href={`${checkupCta.href}?source=get-found`}>{checkupCta.label}</a>}
+      </div>
       <WaveEdge />
     </section>
   )}

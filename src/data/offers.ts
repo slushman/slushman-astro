@@ -352,3 +352,10 @@ export const entryCta = {
   // GHL payment link for the Local Visibility Plan SaaS plan.
   href: 'https://link.fastpaydirect.com/payment-link/6b2334da2904a980b8888df8',
 };
+
+/** The free Google Business Profile check-up. Blog posts can add ?source={slug} so GHL knows where a lead came from. */
+export const checkupUrl = '/google-profile-check-up/';
+export const checkupCta = {
+  label: 'Check your Google profile free',
+  href: checkupUrl,
+};
